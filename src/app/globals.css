@@ -1,26 +1,48 @@
-@import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import 'tailwindcss';
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+	--font-serif: var(--font-serif), Georgia, serif;
+	--font-sans: var(--font-sans), system-ui, sans-serif;
+	--font-mono: var(--font-mono), monospace;
+
+	/* Intentional Palette: Grounded, Professional, Trustworthy */
+	--color-canvas: #fcfbf7;
+	--color-canvas-subtle: #f4f1ea;
+	--color-surface-card: #ffffff;
+	--color-ink: #181f1d;
+	--color-ink-muted: #52605b;
+	--color-forest: #142823;
+	--color-forest-hover: #1d3832;
+	--color-clay: #c86d3b;
+	--color-border-subtle: rgba(20, 40, 35, 0.08);
+	--color-border-strong: rgba(20, 40, 35, 0.16);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+	color-scheme: light;
+}
+
+html {
+	background-color: var(--color-canvas);
+	color: var(--color-ink);
+	scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--font-sans);
+	background-color: var(--color-canvas);
+}
+
+/* Subtle architectural paper texture */
+.bg-paper-grid {
+	background-image:
+		linear-gradient(to right, rgba(20, 40, 35, 0.03) 1px, transparent 1px),
+		linear-gradient(to bottom, rgba(20, 40, 35, 0.03) 1px, transparent 1px);
+	background-size: 32px 32px;
+}
+
+/* Structural Container */
+.container-studio {
+	width: min(100% - 3rem, 1200px);
+	margin-inline: auto;
 }
