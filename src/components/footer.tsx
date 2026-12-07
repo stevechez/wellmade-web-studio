@@ -13,10 +13,10 @@ export function Footer() {
 					</p>
 				</div>
 				<div className="flex items-center gap-6 text-xs">
-					<Link href="#services" className="hover:text-forest">
+					<Link href="/#services" className="hover:text-forest">
 						Services
 					</Link>
-					<Link href="#fixes" className="hover:text-forest">
+					<Link href="/#fixes" className="hover:text-forest">
 						Website Fixes
 					</Link>
 					<Link href="/contact" className="hover:text-forest">

@@ -13,7 +13,8 @@
 	--color-ink-muted: #52605b;
 	--color-forest: #142823;
 	--color-forest-hover: #1d3832;
-	--color-clay: #c86d3b;
+	--color-clay: #a04420;
+	--color-clay-light: #ea9a72;
 	--color-border-subtle: rgba(20, 40, 35, 0.08);
 	--color-border-strong: rgba(20, 40, 35, 0.16);
 }
@@ -25,12 +26,41 @@
 html {
 	background-color: var(--color-canvas);
 	color: var(--color-ink);
-	scroll-behavior: smooth;
+	scroll-padding-top: 5.5rem;
 }
 
 body {
 	font-family: var(--font-sans);
 	background-color: var(--color-canvas);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}
+
+@layer base {
+	:focus-visible {
+		outline: 2px solid var(--focus-ring, var(--color-forest));
+		outline-offset: 3px;
+	}
+}
+
+.skip-link {
+	position: fixed;
+	z-index: 60;
+	top: 0.75rem;
+	left: 0.75rem;
+	padding: 0.75rem 1rem;
+	color: white;
+	background: var(--color-forest);
+	border-radius: 0.375rem;
+	transform: translateY(calc(-100% - 1rem));
+}
+
+.skip-link:focus {
+	transform: none;
 }
 
 /* Subtle architectural paper texture */

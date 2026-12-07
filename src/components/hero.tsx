@@ -3,7 +3,6 @@ import {
 	ArrowUpRight,
 	CheckCircle2,
 	Wrench,
-	Sparkles,
 	ShieldCheck,
 } from 'lucide-react';
 
@@ -40,7 +39,7 @@ export function Hero() {
 								className="group inline-flex items-center justify-center gap-2.5 rounded-md bg-forest px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-forest-hover"
 							>
 								<span>Tell us what you need</span>
-								<ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+								<ArrowUpRight className="h-4 w-4 transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
 							</Link>
 
 							<Link

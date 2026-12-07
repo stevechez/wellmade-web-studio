@@ -1,10 +1,10 @@
 'use client';
 
-import { FormEvent, Suspense, useState } from 'react';
+import { type FormEvent, Suspense, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { ArrowUpRight, CheckCircle2, ShieldCheck } from 'lucide-react';
 
-type Intent = 'project' | 'fix';
+import { budgets, fixCategories, type InquiryIntent, projectTypes } from '@/lib/contact-options';
 type FormData = {
 	name: string;
 	email: string;
@@ -26,20 +26,40 @@ const initialData: FormData = {
 };
 
 const inputClass =
-	'mt-2 w-full rounded-lg border border-border-subtle bg-white px-4 py-3 text-sm text-ink outline-none transition focus:border-forest focus:ring-2 focus:ring-forest/15';
+	'mt-2 w-full rounded-lg border border-border-subtle bg-white px-4 py-3 text-sm text-ink transition focus:border-forest focus:ring-2 focus:ring-forest/15';
 const labelClass = 'block text-sm font-semibold text-forest';
 
-function ContactForm() {
+function ContactFormForUrl() {
 	const searchParams = useSearchParams();
-	const urlIntent: Intent =
-		searchParams.get('intent') === 'fix' ? 'fix' : 'project';
-	const [selectedIntent, setSelectedIntent] = useState<Intent | null>(null);
-	const intent = selectedIntent ?? urlIntent;
+	const requestedIntent = searchParams.get('intent') ?? searchParams.get('type');
+	const intent = requestedIntent === 'fix' ? 'fix' : 'project';
+
+	return <ContactForm key={searchParams.toString()} initialIntent={intent} />;
+}
+
+function ContactForm({ initialIntent }: { initialIntent: InquiryIntent }) {
+	const [intent, setIntent] = useState(initialIntent);
 	const [data, setData] = useState<FormData>(initialData);
+	const [companyWebsite, setCompanyWebsite] = useState('');
 	const [status, setStatus] = useState<
 		'idle' | 'sending' | 'success' | 'error'
 	>('idle');
 	const [error, setError] = useState('');
+	const sending = useRef(false);
+	const submissionId = useRef<string | null>(null);
+	const errorMessage = useRef<HTMLParagraphElement>(null);
+	const successHeading = useRef<HTMLHeadingElement>(null);
+	const nameInput = useRef<HTMLInputElement>(null);
+	const focusNameAfterReset = useRef(false);
+
+	useEffect(() => {
+		if (status === 'error') errorMessage.current?.focus();
+		if (status === 'success') successHeading.current?.focus();
+		if (status === 'idle' && focusNameAfterReset.current) {
+			focusNameAfterReset.current = false;
+			nameInput.current?.focus();
+		}
+	}, [status]);
 
 	function update<K extends keyof FormData>(key: K, value: FormData[K]) {
 		setData(previous => ({ ...previous, [key]: value }));
@@ -47,24 +67,46 @@ function ContactForm() {
 
 	async function handleSubmit(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault();
+		if (sending.current) return;
+		sending.current = true;
 		setStatus('sending');
 		setError('');
+		let responseReceived = false;
 		try {
+			submissionId.current ??= crypto.randomUUID();
 			const response = await fetch('/api/contact', {
 				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ intent, ...data }),
+				headers: {
+					'Content-Type': 'application/json',
+					'Idempotency-Key': submissionId.current,
+				},
+				body: JSON.stringify({
+					...data,
+					intent,
+					projectType: intent === 'project' ? data.projectType : '',
+					budget: intent === 'project' ? data.budget : '',
+					fixCategory: intent === 'fix' ? data.fixCategory : '',
+					companyWebsite,
+				}),
 			});
-			if (!response.ok)
-				throw new Error('Your message could not be sent. Please try again.');
+			responseReceived = true;
+			const result: { success?: boolean; error?: string } =
+				await response.json().catch(() => ({}));
+			if (!response.ok || result.success !== true) {
+				throw new Error(
+					result.error || 'Your message could not be sent. Please try again.',
+				);
+			}
 			setStatus('success');
 		} catch (cause) {
 			setError(
-				cause instanceof Error
+				responseReceived && cause instanceof Error
 					? cause.message
-					: 'Something went wrong. Please try again.',
+					: 'We could not send your inquiry. Please check your connection and try again.',
 			);
 			setStatus('error');
+		} finally {
+			sending.current = false;
 		}
 	}
 
@@ -78,7 +120,7 @@ function ContactForm() {
 					className="mx-auto h-11 w-11 text-forest"
 					aria-hidden="true"
 				/>
-				<h2 className="mt-4 font-serif text-3xl text-forest">
+				<h2 ref={successHeading} tabIndex={-1} className="mt-4 font-serif text-3xl text-forest">
 					Thanks for reaching out.
 				</h2>
 				<p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink-muted">
@@ -88,7 +130,10 @@ function ContactForm() {
 				<button
 					type="button"
 					onClick={() => {
+						submissionId.current = null;
+						focusNameAfterReset.current = true;
 						setData(initialData);
+						setCompanyWebsite('');
 						setStatus('idle');
 					}}
 					className="mt-6 text-sm font-semibold text-clay underline underline-offset-4"
@@ -116,7 +161,8 @@ function ContactForm() {
 						key={value}
 						type="button"
 						aria-pressed={intent === value}
-						onClick={() => setSelectedIntent(value)}
+						disabled={status === 'sending'}
+						onClick={() => setIntent(value)}
 						className={`rounded-lg px-3 py-3 text-sm font-semibold transition ${intent === value ? 'bg-forest text-white shadow-sm' : 'text-ink-muted hover:text-forest'}`}
 					>
 						{label}
@@ -132,6 +178,20 @@ function ContactForm() {
 				A few details are all we need to get started.
 			</p>
 			<form onSubmit={handleSubmit} className="mt-7 space-y-5">
+				<div
+					className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
+					aria-hidden="true"
+				>
+					<label htmlFor="contact-company-website">Leave this field empty</label>
+					<input
+						id="contact-company-website"
+						name="companyWebsite"
+						tabIndex={-1}
+						autoComplete="off"
+						value={companyWebsite}
+						onChange={event => setCompanyWebsite(event.target.value)}
+					/>
+				</div>
 				<div className="grid gap-5 sm:grid-cols-2">
 					<div>
 						<label htmlFor="contact-name" className={labelClass}>
@@ -139,6 +199,7 @@ function ContactForm() {
 						</label>
 						<input
 							id="contact-name"
+							ref={nameInput}
 							name="name"
 							required
 							autoComplete="name"
@@ -178,6 +239,7 @@ function ContactForm() {
 						id="contact-url"
 						name="websiteUrl"
 						type="url"
+						maxLength={2048}
 						className={inputClass}
 						value={data.websiteUrl}
 						onChange={e => update('websiteUrl', e.target.value)}
@@ -197,11 +259,9 @@ function ContactForm() {
 								onChange={e => update('projectType', e.target.value)}
 							>
 								<option value="">Select a service</option>
-								<option>New business website</option>
-								<option>Website redesign</option>
-								<option>Landing page</option>
-								<option>Ongoing website support</option>
-								<option>Not sure yet</option>
+								{projectTypes.map(option => (
+									<option key={option}>{option}</option>
+								))}
 							</select>
 						</div>
 						<div>
@@ -216,11 +276,9 @@ function ContactForm() {
 								onChange={e => update('budget', e.target.value)}
 							>
 								<option value="">Not sure yet</option>
-								<option>Under $1,500</option>
-								<option>$1,500–$3,000</option>
-								<option>$3,000–$5,000</option>
-								<option>$5,000+</option>
-								<option>Monthly support</option>
+								{budgets.map(option => (
+									<option key={option}>{option}</option>
+								))}
 							</select>
 						</div>
 					</div>
@@ -236,11 +294,9 @@ function ContactForm() {
 							onChange={e => update('fixCategory', e.target.value)}
 						>
 							<option value="">Select an issue</option>
-							<option>Mobile layout or display</option>
-							<option>Slow website</option>
-							<option>Broken form, button, or navigation</option>
-							<option>Content or design changes</option>
-							<option>Something else</option>
+							{fixCategories.map(option => (
+								<option key={option}>{option}</option>
+							))}
 						</select>
 					</div>
 				)}
@@ -269,7 +325,7 @@ function ContactForm() {
 					/>
 				</div>
 				{status === 'error' && (
-					<p role="alert" className="text-sm text-red-700">
+					<p ref={errorMessage} tabIndex={-1} role="alert" className="text-sm text-red-700">
 						{error}
 					</p>
 				)}
@@ -296,7 +352,7 @@ function ContactForm() {
 
 export default function ContactPage() {
 	return (
-		<main className="bg-paper-grid py-14 md:py-20">
+		<div className="bg-paper-grid py-14 md:py-20">
 			<div className="container-studio">
 				<div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
 					<div className="lg:col-span-5 lg:pt-8">
@@ -341,11 +397,11 @@ export default function ContactPage() {
 								</div>
 							}
 						>
-							<ContactForm />
+							<ContactFormForUrl />
 						</Suspense>
 					</div>
 				</div>
 			</div>
-		</main>
+		</div>
 	);
 }
