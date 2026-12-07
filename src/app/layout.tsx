@@ -43,8 +43,13 @@ export default function RootLayout({
 			className={`${sans.variable} ${serif.variable} ${mono.variable}`}
 		>
 			<body className="min-h-screen bg-canvas text-ink antialiased selection:bg-forest selection:text-white">
+				<a href="#main-content" className="skip-link">
+					Skip to main content
+				</a>
 				<Header />
-				<main>{children}</main>
+				<main id="main-content" tabIndex={-1}>
+					{children}
+				</main>
 				<Footer />
 			</body>
 		</html>

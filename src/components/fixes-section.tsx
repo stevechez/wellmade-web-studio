@@ -5,7 +5,6 @@ import {
 	Gauge,
 	LayoutGrid,
 	FileText,
-	Check,
 } from 'lucide-react';
 
 const fixes = [
@@ -119,11 +118,11 @@ export function FixesSection() {
 						</p>
 					</div>
 					<Link
-						href="/contact?type=fix"
+						href="/contact?intent=fix"
 						className="group inline-flex shrink-0 items-center gap-2 rounded-md bg-forest px-5 py-3 text-xs font-semibold text-white transition-all hover:bg-forest-hover"
 					>
 						<span>Request a quick fix</span>
-						<ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+						<ArrowUpRight className="h-3.5 w-3.5 transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
 					</Link>
 				</div>
 			</div>
