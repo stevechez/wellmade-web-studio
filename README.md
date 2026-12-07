@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wellmade Studio
 
-## Getting Started
+A small web studio site for website projects, repairs, and ongoing support. The
+homepage and contact page are served by Next.js. The contact form sends project
+and repair inquiries through the server-side `POST /api/contact` route.
 
-First, run the development server:
+## Local setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
+Use Node.js 24.23.0 and pnpm 10.28.0. The Node version is recorded in
+`.nvmrc` and the pnpm version in `package.json`. An existing version manager can
+activate these versions for this checkout.
+
+```sh
+node --version
+pnpm --version
+pnpm install --frozen-lockfile
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. The homepage is in `src/app/page.tsx` and the
+inquiry form is in `src/app/contact/page.tsx`. Use `/contact?intent=fix` for a
+repair and `/contact?intent=project` for a project. The old `?type=fix` URL
+remains usable.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Validation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```sh
+pnpm lint --max-warnings=0
+pnpm exec next typegen
+pnpm exec tsc --noEmit --incremental false
+pnpm build
+node scripts/check-contact.mjs
+```
 
-## Learn More
+The contact check starts the production build and a stub email service on
+loopback addresses with synthetic configuration. It verifies inquiry routing,
+validation, provider success and failure, duplicate protection, and abuse
+limits. It assigns temporary loopback ports and works with no local credentials.
 
-To learn more about Next.js, take a look at the following resources:
+For browser verification, run `pnpm start --hostname 127.0.0.1`, open the local
+URL, and check both pages at 320, 390, 768, 820, 1024, and 1440 CSS pixels.
+Check the skip link, focus indicators, link destinations, form intent, and
+reduced-motion settings. A local server with empty email configuration displays
+an unavailable message on a valid submission.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [operations](docs/operations.md) for email configuration, release checks,
+and unresolved business decisions.
