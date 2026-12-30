@@ -1552,6 +1552,7 @@
                         type="text"
                         id="fullName"
                         name="fullName"
+                        maxlength="100"
                         required
                         placeholder="Alex Morgan"
                         class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 transition-all"
@@ -1577,6 +1578,7 @@
                         type="email"
                         id="email"
                         name="email"
+                        maxlength="254"
                         required
                         placeholder="alex@yourbusiness.com"
                         class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 transition-all"
@@ -1606,11 +1608,16 @@
                       type="url"
                       id="websiteUrl"
                       name="websiteUrl"
+                      maxlength="2048"
+                      aria-describedby="websiteUrlHint websiteUrlError"
                       placeholder="https://yourbusiness.com"
                       class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 transition-all"
                     />
-                    <p class="mt-1 text-xs text-ink-muted">
+                    <p id="websiteUrlHint" class="mt-1 text-xs text-ink-muted">
                       Leave blank if you don't have a website yet.
+                    </p>
+                    <p id="websiteUrlError" class="hidden mt-1.5 text-xs font-medium text-red-600" role="alert">
+                      Enter a valid http:// or https:// website URL, or leave it blank.
                     </p>
                   </div>
 
@@ -1790,11 +1797,12 @@
                       ></path>
                     </svg>
                   </button>
+                  <p id="quoteSubmitError" class="hidden mt-3 text-center text-sm font-medium text-red-600" role="alert"></p>
                 </form>
               </div>
 
               <!-- SUCCESS CONFIRMATION STATE -->
-              <div id="quoteSuccessState" class="hidden py-6 text-center">
+              <div id="quoteSuccessState" class="hidden py-6 text-center" tabindex="-1">
                 <div
                   class="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-5"
                 >
@@ -1970,8 +1978,11 @@
 
       // Switch between Landing Page and Quote Request Page
       function switchView(viewName, projectType = null) {
-        if (projectType) {
-          setProjectType(projectType);
+        if (viewName === "quote" && !quotePending) {
+          if (!document.getElementById("quoteSuccessState").classList.contains("hidden")) {
+            resetQuoteForm();
+          }
+          if (projectType) setProjectType(projectType);
         }
 
         if (viewName === "quote") {
@@ -2029,7 +2040,12 @@
         ],
       };
 
+      let quotePending = false;
+      let previousDraft;
+      let draftRef;
+
       function setProjectType(type) {
+        if (quotePending || !Object.hasOwn(budgetOptions, type)) return;
         const newBtn = document.getElementById("toggleNewBtn");
         const fixBtn = document.getElementById("toggleFixBtn");
         const typeInput = document.getElementById("projectType");
@@ -2114,92 +2130,127 @@
         }
       }
 
-      // Form Validation & Submit Simulation
+      // Validate and submit to the shared quote API.
       const quoteForm = document.getElementById("quoteForm");
-      quoteForm.addEventListener("submit", (e) => {
+      const submitError = document.getElementById("quoteSubmitError");
+
+      quoteForm.addEventListener("submit", async (e) => {
         e.preventDefault();
+        if (quotePending || !document.getElementById("quoteSuccessState").classList.contains("hidden")) return;
+        submitError.textContent = "";
+        submitError.classList.add("hidden");
 
         const fullName = document.getElementById("fullName");
         const email = document.getElementById("email");
+        const websiteUrl = document.getElementById("websiteUrl");
         const serviceType = document.getElementById("serviceType");
         const description = document.getElementById("description");
-
+        const budget = document.getElementById("budget");
+        const type = document.getElementById("projectType").value;
+        const timeline = document.querySelector('input[name="timeline"]:checked')?.value;
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-        const nameInvalid = fullName.value.trim().length < 2;
-        const emailInvalid = !emailRegex.test(email.value.trim());
-        const serviceInvalid = serviceType.value === "";
-        const descInvalid = description.value.trim().length < 10;
+        let urlInvalid = websiteUrl.value.length > 2048;
+        if (websiteUrl.value.trim() && !urlInvalid) {
+          try {
+            const url = new URL(websiteUrl.value.trim());
+            urlInvalid = !["http:", "https:"].includes(url.protocol) || !!url.username || !!url.password;
+          } catch {
+            urlInvalid = true;
+          }
+        }
 
-        setFieldError(
-          fullName,
-          document.getElementById("fullNameError"),
-          nameInvalid,
-        );
-        setFieldError(
-          email,
-          document.getElementById("emailError"),
-          emailInvalid,
-        );
-        setFieldError(
-          serviceType,
-          document.getElementById("serviceTypeError"),
-          serviceInvalid,
-        );
-        setFieldError(
-          description,
-          document.getElementById("descriptionError"),
-          descInvalid,
-        );
-
-        if (nameInvalid || emailInvalid || serviceInvalid || descInvalid) {
+        const fields = [
+          [fullName, "fullNameError", fullName.value.trim().length < 2 || fullName.value.length > 100],
+          [email, "emailError", email.value.length > 254 || !email.validity.valid || !emailRegex.test(email.value.trim())],
+          [websiteUrl, "websiteUrlError", urlInvalid],
+          [serviceType, "serviceTypeError", !serviceType.value],
+          [description, "descriptionError", description.value.trim().length < 10 || description.value.length > 1000],
+        ];
+        fields.forEach(([field, errorId, invalid]) => {
+          setFieldError(field, document.getElementById(errorId), invalid);
+        });
+        const firstInvalid = fields.find(([, , invalid]) => invalid);
+        if (firstInvalid) {
+          firstInvalid[0].focus();
+          return;
+        }
+        if (!timeline || !Object.hasOwn(budgetOptions, type) || !budgetOptions[type].includes(budget.value)) {
+          submitError.textContent = "Please select a project type, budget and timeline.";
+          submitError.classList.remove("hidden");
           return;
         }
 
-        // Simulate loading state
+        const payload = {
+          projectType: type === "fix" ? "Website Fix" : "New Website",
+          name: fullName.value.trim(),
+          email: email.value.trim(),
+          url: websiteUrl.value.trim(),
+          industry: serviceType.value,
+          budget: budget.value,
+          timeline,
+          details: description.value.trim(),
+        };
+        const draft = JSON.stringify(payload);
+        if (draft !== previousDraft) {
+          draftRef = `WM-${Math.floor(1000 + Math.random() * 9000)}`;
+          previousDraft = draft;
+        }
+        payload.refId = draftRef;
+
         const submitBtn = document.getElementById("submitBtn");
         const submitBtnText = document.getElementById("submitBtnText");
         const submitSpinner = document.getElementById("submitSpinner");
+        const toggleNewBtn = document.getElementById("toggleNewBtn");
+        const toggleFixBtn = document.getElementById("toggleFixBtn");
+        const originalText = submitBtnText.textContent;
 
+        quotePending = true;
+        quoteForm.setAttribute("aria-busy", "true");
         submitBtn.disabled = true;
+        toggleNewBtn.disabled = true;
+        toggleFixBtn.disabled = true;
         submitBtnText.textContent = "Sending request...";
         submitSpinner.classList.remove("hidden");
 
-        setTimeout(() => {
-          // Populate confirmation summary
-          const selectedType = document.getElementById("projectType").value;
-          const selectedTimeline = document.querySelector(
-            'input[name="timeline"]:checked',
-          ).value;
-          const refNum = Math.floor(1000 + Math.random() * 9000);
+        try {
+          const response = await fetch("/api/quote", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+            signal: AbortSignal.timeout(15000),
+          });
+          const data = await response.json().catch(() => null);
+          if (!response.ok || data?.success !== true || data.error || data.ok === false) {
+            throw new Error("Quote was not confirmed.");
+          }
 
-          document.getElementById("confirmName").textContent =
-            fullName.value.trim();
-          document.getElementById("confirmEmail").textContent =
-            email.value.trim();
-          document.getElementById("confirmRef").textContent = `WM-${refNum}`;
+          document.getElementById("confirmName").textContent = payload.name;
+          document.getElementById("confirmEmail").textContent = payload.email;
+          document.getElementById("confirmRef").textContent = payload.refId;
           document.getElementById("confirmType").textContent =
-            selectedType === "new"
-              ? "New Website ($895)"
-              : "Website Fix (From $79)";
-          document.getElementById("confirmTimeline").textContent =
-            selectedTimeline;
-
-          // Swap to Success State
+            type === "new" ? "New Website ($895)" : "Website Fix (From $79)";
+          document.getElementById("confirmTimeline").textContent = payload.timeline;
           document.getElementById("quoteFormContainer").classList.add("hidden");
-          document
-            .getElementById("quoteSuccessState")
-            .classList.remove("hidden");
-
-          // Reset button state
+          const success = document.getElementById("quoteSuccessState");
+          success.classList.remove("hidden");
+          if (quoteView.classList.contains("view-active")) success.focus();
+        } catch {
+          submitError.textContent = "We could not confirm your request was sent. Please try again or email hello@wellmadewebstudio.com.";
+          submitError.classList.remove("hidden");
+        } finally {
+          quotePending = false;
+          quoteForm.removeAttribute("aria-busy");
           submitBtn.disabled = false;
-          submitBtnText.textContent = "Send request";
+          toggleNewBtn.disabled = false;
+          toggleFixBtn.disabled = false;
+          submitBtnText.textContent = originalText;
           submitSpinner.classList.add("hidden");
-        }, 900);
+        }
       });
 
       // Clear errors as user types
-      ["fullName", "email", "serviceType", "description"].forEach((id) => {
+      ["fullName", "email", "websiteUrl", "serviceType", "description"].forEach((id) => {
         const el = document.getElementById(id);
         const err = document.getElementById(`${id}Error`);
         el.addEventListener("input", () => setFieldError(el, err, false));
@@ -2208,7 +2259,15 @@
 
       // Reset Quote Form
       function resetQuoteForm() {
+        if (quotePending) return;
         quoteForm.reset();
+        previousDraft = undefined;
+        draftRef = undefined;
+        submitError.textContent = "";
+        submitError.classList.add("hidden");
+        ["fullName", "email", "websiteUrl", "serviceType", "description"].forEach((id) => {
+          setFieldError(document.getElementById(id), document.getElementById(`${id}Error`), false);
+        });
         charCountEl.textContent = "0 / 1000";
         setProjectType("new");
         document.getElementById("quoteSuccessState").classList.add("hidden");
