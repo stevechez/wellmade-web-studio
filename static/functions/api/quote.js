@@ -31,6 +31,35 @@ const choices = {
     ],
   },
 };
+// The homepage collects business industry and timeline; the dedicated quote
+// page instead collects project-specific service need and has no timeline.
+const homepageIndustries = [
+  "Home Services (HVAC, Plumbing, Electrical)",
+  "Contracting / Roofing / Landscaping",
+  "Medical / Dental / Wellness",
+  "Auto Repair / Detailing",
+  "Professional Services (Law, Accounting)",
+  "Other Local Business",
+];
+const homepageBudgets = {
+  "New Website": [
+    "Flat $895 (Standard 5–7 page site)",
+    "$895 + Optional Care Plan ($79/mo)",
+    "Custom / Larger scope ($1,200+)",
+    "Not sure yet",
+  ],
+  "Website Fix": [
+    "$79–$149 (Mobile layout repair)",
+    "$99–$199 (Header, nav, or form fix)",
+    "$149–$299 (Speed & Core Web Vitals)",
+    "Not sure yet",
+  ],
+};
+const homepageTimelines = [
+  "ASAP (This week)",
+  "Within 2–4 weeks",
+  "Flexible / Exploring",
+];
 const limits = {
   refId: 7,
   projectType: 16,
@@ -40,6 +69,7 @@ const limits = {
   industry: 100,
   budget: 100,
   details: 1000,
+  timeline: 32,
 };
 const bodyLimit = 16384;
 
@@ -85,6 +115,7 @@ function valid(data) {
     return false;
   for (const [key, max] of Object.entries(limits)) {
     if (key === "url" && data.url === undefined) data.url = "";
+    if (key === "timeline" && !Object.hasOwn(data, key)) continue;
     const value = data[key];
     if (typeof value !== "string" || value.length > max) return false;
     const controls =
@@ -107,9 +138,17 @@ function valid(data) {
   )
     return false;
   if (!Object.hasOwn(choices, data.projectType)) return false;
-  const { services, budgets } = choices[data.projectType];
-  if (!services.includes(data.industry) || !budgets.includes(data.budget))
-    return false;
+  if (Object.hasOwn(data, "timeline")) {
+    if (
+      !homepageIndustries.includes(data.industry) ||
+      !homepageBudgets[data.projectType].includes(data.budget) ||
+      !homepageTimelines.includes(data.timeline)
+    ) return false;
+  } else {
+    const { services, budgets } = choices[data.projectType];
+    if (!services.includes(data.industry) || !budgets.includes(data.budget))
+      return false;
+  }
   if (data.url) {
     const url = URL.canParse(data.url) && new URL(data.url);
     if (
@@ -190,6 +229,7 @@ export async function onRequest({ request, env }) {
       `Website URL: ${data.url || "None provided"}`,
       `Industry / Service: ${data.industry}`,
       `Budget: ${data.budget}`,
+      ...(data.timeline ? [`Timeline: ${data.timeline}`] : []),
       "",
       "Project Details:",
       data.details,
