@@ -1,0 +1,1131 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Request a Quote — Wellmade Web Studio</title>
+    <meta
+      name="description"
+      content="Get a clear scope and fixed upfront price within 4 hours for a new local business website or a quick website fix."
+    />
+    <!-- Google Fonts: Plus Jakarta Sans (Display) & Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              midnight: "#051126",
+              navy: "#0A1931",
+              cobalt: {
+                DEFAULT: "#1D6FF2",
+                hover: "#1558CC",
+                soft: "#EFF6FF",
+              },
+              cyanAccent: "#38BDF8",
+              ice: "#F8FAFC",
+              ink: {
+                DEFAULT: "#0F172A",
+                body: "#475569",
+                muted: "#64748B",
+              },
+            },
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+              sans: ["Inter", "system-ui", "sans-serif"],
+            },
+            boxShadow: {
+              card: "0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03)",
+              elevated:
+                "0 20px 40px -12px rgba(5, 17, 38, 0.14), 0 4px 12px rgba(5, 17, 38, 0.06)",
+              cobaltGlow: "0 10px 25px -5px rgba(29, 111, 242, 0.4)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* Subtle Blueprint Grid Pattern for Dark Navy Band */
+      .blueprint-grid {
+        background-color: #051126;
+        background-image:
+          linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0.04) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.04) 1px,
+            transparent 1px
+          );
+        background-size: 40px 40px;
+      }
+
+      /* Accessible Focus Ring */
+      *:focus-visible {
+        outline: 2px solid #1d6ff2;
+        outline-offset: 2px;
+      }
+
+      /* Submit Loading Spinner */
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .spinner {
+        animation: spin 0.7s linear infinite;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-ice text-ink antialiased font-sans selection:bg-cobalt selection:text-white flex flex-col min-h-screen"
+  >
+    <!-- STICKY TOP HEADER -->
+    <header
+      class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4"
+      >
+        <!-- Brand Wordmark -->
+        <a
+          href="index.html"
+          class="flex items-center gap-2.5 group rounded-lg py-1"
+          aria-label="Wellmade Web Studio Home"
+        >
+          <span
+            class="w-8 h-8 rounded-lg bg-midnight flex items-center justify-center shadow-sm group-hover:bg-cobalt transition-colors"
+          >
+            <svg
+              class="w-4.5 h-4.5 text-cyanAccent group-hover:text-white transition-colors"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="18" height="7" rx="1.5"></rect>
+            </svg>
+          </span>
+          <span class="flex items-baseline gap-2">
+            <span
+              class="font-display font-extrabold text-xl tracking-tight text-ink"
+              >wellmade<span class="text-cobalt">.</span></span
+            >
+            <span
+              class="hidden sm:inline-block text-[10px] font-semibold tracking-[0.18em] text-ink-muted uppercase border-l border-slate-300 pl-2"
+              >Web Studio</span
+            >
+          </span>
+        </a>
+
+        <!-- Minimal Navigation Links -->
+        <nav
+          class="flex items-center gap-4 sm:gap-7"
+          aria-label="Quote page navigation"
+        >
+          <a
+            href="index.html"
+            class="text-sm font-medium text-ink-body hover:text-cobalt transition-colors inline-flex items-center gap-1.5"
+          >
+            <span aria-hidden="true">&larr;</span>
+            <span class="hidden sm:inline">Back to home</span>
+            <span class="sm:hidden">Home</span>
+          </a>
+          <a
+            href="index.html#fixes"
+            class="hidden md:inline-flex items-center gap-1.5 text-sm font-medium text-ink-body hover:text-ink transition-colors"
+          >
+            <span>Fixes from $79</span>
+          </a>
+          <a
+            href="index.html#pricing"
+            class="text-sm font-medium text-ink-body hover:text-ink transition-colors"
+          >
+            Pricing
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- DARK NAVY ACCENT BAND (Subtle Blueprint Header) -->
+    <section
+      class="blueprint-grid text-white py-10 sm:py-12 border-b border-white/10"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+      >
+        <div>
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 mb-3"
+          >
+            <span class="w-2 h-2 rounded-full bg-cyanAccent"></span>
+            <span
+              class="text-[11px] font-semibold tracking-widest uppercase text-cyanAccent"
+              >Clear Scope Guarantee</span
+            >
+          </div>
+          <h1
+            class="font-display font-extrabold text-3xl sm:text-4xl tracking-[-0.025em] leading-tight"
+          >
+            Request a Quote
+          </h1>
+        </div>
+        <p class="text-sm sm:text-base text-slate-300 max-w-md">
+          No discovery call gauntlet. Share a few quick details and get a
+          plain-English scope with a fixed upfront price within 4 business
+          hours.
+        </p>
+      </div>
+    </section>
+
+    <!-- MAIN TWO-COLUMN CONTENT -->
+    <main
+      class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16"
+    >
+      <div
+        class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start"
+      >
+        <!-- LEFT COLUMN: Value Proposition, 3-Step Card, & Trust Signals -->
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <p
+              class="text-xs font-bold tracking-[0.16em] uppercase text-cobalt-hover mb-2"
+            >
+              Fast &amp; Straightforward
+            </p>
+            <h2
+              class="font-display font-extrabold text-2xl sm:text-3xl tracking-[-0.025em] text-ink leading-snug"
+            >
+              Tell us what you need. Clear scope in 4 hours.
+            </h2>
+            <p class="text-ink-body text-sm sm:text-base mt-3 leading-relaxed">
+              Whether you want a brand-new local business website live in 7 days
+              or a single annoying bug fixed on your existing site, we'll reply
+              with an exact plan and fixed price.
+            </p>
+          </div>
+
+          <!-- 3-Step "What happens next" Card -->
+          <div
+            class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-card"
+          >
+            <h3
+              class="font-display font-bold text-base text-ink mb-5 flex items-center gap-2"
+            >
+              <svg
+                class="w-5 h-5 text-cobalt"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                ></path>
+              </svg>
+              What happens next
+            </h3>
+            <ol class="space-y-5">
+              <li class="flex gap-3.5">
+                <span
+                  class="w-6 h-6 rounded-full bg-cobalt-soft text-cobalt font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5"
+                  >1</span
+                >
+                <div>
+                  <p class="text-sm font-semibold text-ink">
+                    We review your details
+                  </p>
+                  <p class="text-xs text-ink-body mt-0.5 leading-relaxed">
+                    A senior developer reads your request and checks your
+                    current URL (if you shared one).
+                  </p>
+                </div>
+              </li>
+              <li class="flex gap-3.5">
+                <span
+                  class="w-6 h-6 rounded-full bg-cobalt-soft text-cobalt font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5"
+                  >2</span
+                >
+                <div>
+                  <p class="text-sm font-semibold text-ink">
+                    Fixed price &amp; timeline sent
+                  </p>
+                  <p class="text-xs text-ink-body mt-0.5 leading-relaxed">
+                    Within 4 business hours, you get a plain-English scope with
+                    exact deliverables and zero hidden fees.
+                  </p>
+                </div>
+              </li>
+              <li class="flex gap-3.5">
+                <span
+                  class="w-6 h-6 rounded-full bg-cobalt-soft text-cobalt font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5"
+                  >3</span
+                >
+                <div>
+                  <p class="text-sm font-semibold text-ink">
+                    You decide—zero pressure
+                  </p>
+                  <p class="text-xs text-ink-body mt-0.5 leading-relaxed">
+                    Give us the green light when you're ready. We get to work
+                    and keep you posted directly.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Trust Signals -->
+          <div
+            class="bg-white rounded-2xl border border-slate-200 p-6 shadow-card space-y-3.5"
+          >
+            <div class="flex items-center gap-3">
+              <span
+                class="w-7 h-7 rounded-lg bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                  ></path>
+                </svg>
+              </span>
+              <span class="text-sm font-semibold text-ink"
+                >Direct with a senior developer</span
+              >
+            </div>
+            <div class="flex items-center gap-3">
+              <span
+                class="w-7 h-7 rounded-lg bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+              </span>
+              <span class="text-sm font-semibold text-ink"
+                >Fixed upfront pricing</span
+              >
+            </div>
+            <div class="flex items-center gap-3">
+              <span
+                class="w-7 h-7 rounded-lg bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                  ></path>
+                </svg>
+              </span>
+              <span class="text-sm font-semibold text-ink"
+                >Zero obligation or sales spam</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Interactive Quote Request Card -->
+        <div class="lg:col-span-7">
+          <div
+            class="bg-white rounded-2xl border border-slate-200 shadow-elevated p-6 sm:p-8"
+          >
+            <!-- ACTIVE FORM CONTAINER -->
+            <div id="quoteFormContainer">
+              <!-- Segmented Toggle: New Website vs. Website Fix -->
+              <div
+                class="bg-ice p-1.5 rounded-xl border border-slate-200 grid grid-cols-2 gap-1.5 mb-7"
+                role="group"
+                aria-label="Project type"
+              >
+                <button
+                  type="button"
+                  id="toggleNewBtn"
+                  aria-pressed="true"
+                  onclick="setProjectType('new')"
+                  class="py-2.5 px-3 rounded-lg text-sm font-semibold transition-all bg-midnight text-white shadow-sm"
+                >
+                  New Website
+                </button>
+                <button
+                  type="button"
+                  id="toggleFixBtn"
+                  aria-pressed="false"
+                  onclick="setProjectType('fix')"
+                  class="py-2.5 px-3 rounded-lg text-sm font-semibold transition-all text-ink-body hover:text-ink"
+                >
+                  Website Fix
+                </button>
+              </div>
+
+              <form id="quoteForm" method="post" action="/api/quote" novalidate class="space-y-5">
+                <input
+                  type="hidden"
+                  id="projectType"
+                  name="projectType"
+                  value="new"
+                />
+
+                <!-- Group 1: Contact Details -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label
+                      for="fullName"
+                      class="block text-sm font-semibold text-ink mb-1.5"
+                    >
+                      Name <span class="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="fullName"
+                      name="fullName"
+                      maxlength="100"
+                      required
+                      placeholder="Alex Morgan"
+                      class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 transition-all"
+                      aria-describedby="fullNameError"
+                    />
+                    <p
+                      id="fullNameError"
+                      class="hidden mt-1.5 text-xs font-medium text-red-600"
+                      role="alert"
+                    >
+                      Please enter your name.
+                    </p>
+                  </div>
+
+                  <div>
+                    <label
+                      for="email"
+                      class="block text-sm font-semibold text-ink mb-1.5"
+                    >
+                      Email address <span class="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      maxlength="254"
+                      required
+                      placeholder="alex@yourbusiness.com"
+                      class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 transition-all"
+                      aria-describedby="emailError"
+                    />
+                    <p
+                      id="emailError"
+                      class="hidden mt-1.5 text-xs font-medium text-red-600"
+                      role="alert"
+                    >
+                      Please enter a valid email address.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Group 2: Current Website URL -->
+                <div>
+                  <label
+                    for="websiteUrl"
+                    class="block text-sm font-semibold text-ink mb-1.5"
+                  >
+                    Website URL
+                    <span class="text-ink-muted font-normal">(optional)</span>
+                  </label>
+                  <input
+                    type="url"
+                    id="websiteUrl"
+                    name="websiteUrl"
+                    maxlength="2048"
+                    placeholder="https://yourbusiness.com"
+                    class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 transition-all"
+                    aria-describedby="websiteUrlHint websiteUrlError"
+                  />
+                  <p id="websiteUrlError" class="hidden mt-1 text-xs font-medium text-red-600" role="alert">Enter a valid http:// or https:// website address.</p>
+                  <p id="websiteUrlHint" class="mt-1 text-xs text-ink-muted">
+                    Include https:// if you already have a live site. Leave
+                    blank if starting fresh.
+                  </p>
+                </div>
+
+                <!-- Group 3: Dynamic Service & Budget Selects -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label
+                      for="serviceNeed"
+                      class="block text-sm font-semibold text-ink mb-1.5"
+                    >
+                      What do you need? <span class="text-red-500">*</span>
+                    </label>
+                    <select
+                      id="serviceNeed"
+                      name="serviceNeed"
+                      required
+                      class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 transition-all"
+                      aria-describedby="serviceNeedError"
+                    >
+                      <!-- Populated dynamically based on toggle -->
+                    </select>
+                    <p
+                      id="serviceNeedError"
+                      class="hidden mt-1.5 text-xs font-medium text-red-600"
+                      role="alert"
+                    >
+                      Please select what you need.
+                    </p>
+                  </div>
+
+                  <div>
+                    <label
+                      for="budgetScope"
+                      class="block text-sm font-semibold text-ink mb-1.5"
+                    >
+                      Approximate budget / scope
+                    </label>
+                    <select
+                      id="budgetScope"
+                      name="budgetScope"
+                      class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 transition-all"
+                    >
+                      <!-- Populated dynamically based on toggle -->
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Group 4: Project Details -->
+                <div>
+                  <div class="flex items-center justify-between mb-1.5">
+                    <label
+                      for="projectDetails"
+                      id="detailsLabel"
+                      class="block text-sm font-semibold text-ink"
+                    >
+                      Project details / what would you like to accomplish?
+                      <span class="text-red-500">*</span>
+                    </label>
+                    <span id="charCount" class="text-xs text-ink-muted"
+                      >0 / 1000</span
+                    >
+                  </div>
+                  <textarea
+                    id="projectDetails"
+                    name="projectDetails"
+                    rows="4"
+                    maxlength="1000"
+                    required
+                    placeholder="Tell us about your services, the towns you serve, or what you'd like to accomplish..."
+                    class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 transition-all resize-y"
+                    aria-describedby="detailsError"
+                  ></textarea>
+                  <p
+                    id="detailsError"
+                    class="hidden mt-1.5 text-xs font-medium text-red-600"
+                    role="alert"
+                  >
+                    Please share a brief description (at least 10 characters).
+                  </p>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-1">
+                  <button
+                    type="submit"
+                    id="submitBtn"
+                    class="w-full rounded-full bg-cobalt hover:bg-cobalt-hover active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed text-white font-semibold text-base py-3.5 transition-all shadow-cobaltGlow flex items-center justify-center gap-2"
+                  >
+                    <span id="submitBtnText">Request New Website Quote</span>
+                    <svg
+                      id="submitSpinner"
+                      class="hidden w-5 h-5 text-white spinner"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                    >
+                      <circle
+                        class="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        stroke-width="4"
+                      ></circle>
+                      <path
+                        class="opacity-75"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 018-8v8H4z"
+                      ></path>
+                    </svg>
+                  </button>
+                  <p
+                    id="quoteSubmitError"
+                    class="hidden mt-3 text-center text-sm font-medium text-red-600"
+                    role="alert"
+                  ></p>
+                  <p
+                    id="formHelperCopy"
+                    class="mt-3 text-center text-xs text-ink-muted"
+                  >
+                    Average reply time: under 4 business hours.
+                  </p>
+                </div>
+              </form>
+            </div>
+
+            <!-- CONFIRMATION / SUCCESS STATE -->
+            <div id="quoteSuccessState" tabindex="-1" aria-labelledby="confirmationTitle" class="hidden py-8 text-center">
+              <div
+                class="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-5"
+              >
+                <svg
+                  class="w-8 h-8"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M5 13l4 4L19 7"
+                  ></path>
+                </svg>
+              </div>
+              <h2 id="confirmationTitle" class="font-display font-extrabold text-2xl text-ink">
+                Quote request received
+              </h2>
+              <p
+                class="text-sm text-ink-body mt-2 max-w-md mx-auto leading-relaxed"
+              >
+                Thanks,
+                <span id="confirmName" class="font-semibold text-ink"></span>.
+                We'll review your request and send your clear scope and fixed
+                price to
+                <span id="confirmEmail" class="font-semibold text-ink"></span>
+                within 4 business hours.
+              </p>
+
+              <!-- Summary Box -->
+              <div
+                class="mt-6 bg-ice rounded-xl border border-slate-200 p-5 text-left text-sm space-y-2.5 max-w-md mx-auto"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="text-ink-muted">Reference ID</span>
+                  <span id="confirmRef" class="font-mono font-bold text-ink"
+                    >WM-4021</span
+                  >
+                </div>
+                <div class="flex items-center justify-between gap-4">
+                  <span class="text-ink-muted shrink-0">Type</span>
+                  <span
+                    id="confirmType"
+                    class="font-semibold text-cobalt text-right"
+                    >New Website</span
+                  >
+                </div>
+                <div class="flex items-center justify-between gap-4">
+                  <span class="text-ink-muted shrink-0">Selection</span>
+                  <span
+                    id="confirmNeed"
+                    class="font-semibold text-ink text-right"
+                    >—</span
+                  >
+                </div>
+                <div class="flex items-center justify-between gap-4">
+                  <span class="text-ink-muted shrink-0">Scope / Budget</span>
+                  <span
+                    id="confirmBudget"
+                    class="font-semibold text-ink text-right"
+                    >—</span
+                  >
+                </div>
+              </div>
+
+              <div
+                class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3"
+              >
+                <a
+                  href="index.html"
+                  class="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-midnight hover:bg-cobalt text-white font-semibold text-sm px-7 py-3 transition-colors"
+                >
+                  Back to home
+                </a>
+                <button
+                  type="button"
+                  onclick="resetQuoteForm()"
+                  class="w-full sm:w-auto inline-flex items-center justify-center rounded-full border border-slate-300 hover:border-ink text-ink font-semibold text-sm px-6 py-3 transition-colors"
+                >
+                  Submit another request
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- MINIMAL NAVY FOOTER -->
+    <footer class="bg-navy text-slate-300 border-t border-white/10 mt-auto">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div
+          class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 border-b border-white/10"
+        >
+          <a href="index.html" class="flex items-center gap-2.5">
+            <span
+              class="w-7 h-7 rounded-md bg-cobalt flex items-center justify-center"
+            >
+              <svg
+                class="w-4 h-4 text-white"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="3" y="14" width="18" height="7" rx="1.5"></rect>
+              </svg>
+            </span>
+            <span class="font-display font-extrabold text-lg text-white"
+              >wellmade<span class="text-cyanAccent">.</span></span
+            >
+          </a>
+
+          <div class="flex flex-wrap items-center gap-6 text-sm font-medium">
+            <a href="index.html" class="hover:text-white transition-colors"
+              >Home</a
+            >
+            <a
+              href="index.html#includes"
+              class="hover:text-white transition-colors"
+              >Services</a
+            >
+            <a
+              href="index.html#fixes"
+              class="hover:text-white transition-colors"
+              >Website Fixes</a
+            >
+            <a
+              href="index.html#pricing"
+              class="hover:text-white transition-colors"
+              >Pricing</a
+            >
+            <a
+              href="mailto:hello@wellmadewebstudio.com"
+              class="text-cyanAccent hover:text-white transition-colors"
+              >hello@wellmadewebstudio.com</a
+            >
+          </div>
+        </div>
+
+        <div
+          class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400"
+        >
+          <p>&copy; 2026 Wellmade Web Studio. All rights reserved.</p>
+          <p>Direct senior development. Fixed upfront pricing.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- VANILLA JS: TOGGLE, URL PARAMS, VALIDATION & SUBMIT STATE -->
+    <script>
+      // Dynamic dropdown configuration per project type
+      const formConfig = {
+        new: {
+          needs: [
+            "New 5–7 page local business website ($895)",
+            "Website redesign / modernization",
+            "New site + Optional Care Plan ($79/mo)",
+            "Single-page landing site",
+            "Not sure yet — recommend the best fit",
+          ],
+          budgets: [
+            "Flat $895 (Standard 5–7 page build)",
+            "$895 + $79/mo Optional Care Plan",
+            "Custom / larger scope ($1,200+)",
+            "Not sure yet",
+          ],
+          detailsLabel: "Project details / what would you like to accomplish?",
+          detailsPlaceholder:
+            "Tell us about your services, the towns you serve, or what you want your new site to do...",
+          submitLabel: "Request New Website Quote",
+          helperCopy: "Flat pricing. You own 100% of the code and domain.",
+        },
+        fix: {
+          needs: [
+            "Mobile layout & responsive repair",
+            "Header, navigation, or contact form fix",
+            "Speed & Core Web Vitals cleanup",
+            "Content, copy, or design refresh",
+            "Other bug or small website change",
+          ],
+          budgets: [
+            "$79–$149 (Mobile layout repair)",
+            "$99–$199 (Header, nav, or form fix)",
+            "$149–$299 (Speed & Core Web Vitals)",
+            "$129–$249 (Content & design refresh)",
+            "Not sure yet — quote me fixed",
+          ],
+          detailsLabel: "What is broken or needs updating?",
+          detailsPlaceholder:
+            "Share a quick description of the bug, page URL where it happens, or the change you want made...",
+          submitLabel: "Request Website Fix Quote",
+          helperCopy: "Typical turnaround: 24–72 hours. Zero upselling.",
+        },
+      };
+
+      // Switch active toggle tab and update dynamic options/copy
+      function setProjectType(type, options = {}) {
+        const normalized = type === "fix" ? "fix" : "new";
+        const config = formConfig[normalized];
+
+        const newBtn = document.getElementById("toggleNewBtn");
+        const fixBtn = document.getElementById("toggleFixBtn");
+        const projectTypeInput = document.getElementById("projectType");
+        const serviceNeed = document.getElementById("serviceNeed");
+        const budgetScope = document.getElementById("budgetScope");
+        const detailsLabel = document.getElementById("detailsLabel");
+        const detailsInput = document.getElementById("projectDetails");
+        const submitBtnText = document.getElementById("submitBtnText");
+        const formHelperCopy = document.getElementById("formHelperCopy");
+
+        projectTypeInput.value = normalized;
+
+        // Update toggle button styling
+        const activeClasses =
+          "py-2.5 px-3 rounded-lg text-sm font-semibold transition-all bg-midnight text-white shadow-sm";
+        const inactiveClasses =
+          "py-2.5 px-3 rounded-lg text-sm font-semibold transition-all text-ink-body hover:text-ink";
+
+        if (normalized === "new") {
+          newBtn.className = activeClasses;
+          newBtn.setAttribute("aria-pressed", "true");
+          fixBtn.className = inactiveClasses;
+          fixBtn.setAttribute("aria-pressed", "false");
+        } else {
+          fixBtn.className = activeClasses;
+          fixBtn.setAttribute("aria-pressed", "true");
+          newBtn.className = inactiveClasses;
+          newBtn.setAttribute("aria-pressed", "false");
+        }
+
+        // Populate "What do you need?" select
+        serviceNeed.innerHTML = '<option value="">Select an option...</option>';
+        config.needs.forEach((label) => {
+          const opt = document.createElement("option");
+          opt.value = label;
+          opt.textContent = label;
+          serviceNeed.appendChild(opt);
+        });
+
+        // Populate "Approximate budget / scope" select
+        budgetScope.innerHTML = "";
+        config.budgets.forEach((label) => {
+          const opt = document.createElement("option");
+          opt.value = label;
+          opt.textContent = label;
+          budgetScope.appendChild(opt);
+        });
+
+        // Pre-select specific option if passed via URL parameter
+        if (
+          typeof options.needIndex === "number" &&
+          serviceNeed.options[options.needIndex]
+        ) {
+          serviceNeed.selectedIndex = options.needIndex;
+        }
+        if (
+          typeof options.budgetIndex === "number" &&
+          budgetScope.options[options.budgetIndex]
+        ) {
+          budgetScope.selectedIndex = options.budgetIndex;
+        }
+
+        // Update labels & helper copy
+        detailsLabel.innerHTML = `${config.detailsLabel} <span class="text-red-500">*</span>`;
+        detailsInput.placeholder = config.detailsPlaceholder;
+        submitBtnText.textContent = config.submitLabel;
+        formHelperCopy.textContent = config.helperCopy;
+      }
+
+      // Apply URL query parameters on load (?type=fix|new, ?plan=fix|launch|care)
+      function applyUrlParams() {
+        const params = new URLSearchParams(window.location.search);
+        const type = (params.get("type") || "").toLowerCase();
+        const plan = (params.get("plan") || "").toLowerCase();
+
+        if (plan === "care") {
+          setProjectType("new", { needIndex: 3, budgetIndex: 1 });
+        } else if (plan === "launch") {
+          setProjectType("new", { needIndex: 1, budgetIndex: 0 });
+        } else if (plan === "fix" || type === "fix") {
+          setProjectType("fix", { needIndex: 1, budgetIndex: 0 });
+        } else {
+          setProjectType("new");
+        }
+      }
+
+      applyUrlParams();
+
+      // Character counter
+      const projectDetailsEl = document.getElementById("projectDetails");
+      const charCountEl = document.getElementById("charCount");
+      projectDetailsEl.addEventListener("input", () => {
+        charCountEl.textContent = `${projectDetailsEl.value.length} / 1000`;
+      });
+
+      // Helper: accessible validation error toggle
+      function setFieldError(inputEl, errorEl, hasError) {
+        if (hasError) {
+          inputEl.classList.add(
+            "border-red-500",
+            "focus:border-red-500",
+            "focus:ring-red-200",
+          );
+          inputEl.classList.remove(
+            "border-slate-300",
+            "focus:border-cobalt",
+            "focus:ring-cobalt/20",
+          );
+          inputEl.setAttribute("aria-invalid", "true");
+          errorEl.classList.remove("hidden");
+        } else {
+          inputEl.classList.remove(
+            "border-red-500",
+            "focus:border-red-500",
+            "focus:ring-red-200",
+          );
+          inputEl.classList.add(
+            "border-slate-300",
+            "focus:border-cobalt",
+            "focus:ring-cobalt/20",
+          );
+          inputEl.setAttribute("aria-invalid", "false");
+          errorEl.classList.add("hidden");
+        }
+      }
+
+      // Clear error state as the user edits
+      [
+        ["fullName", "fullNameError"],
+        ["email", "emailError"],
+        ["websiteUrl", "websiteUrlError"],
+        ["serviceNeed", "serviceNeedError"],
+        ["projectDetails", "detailsError"],
+      ].forEach(([fieldId, errorId]) => {
+        const field = document.getElementById(fieldId);
+        const err = document.getElementById(errorId);
+        field.addEventListener("input", () => setFieldError(field, err, false));
+        field.addEventListener("change", () =>
+          setFieldError(field, err, false),
+        );
+      });
+
+      // Form Submission & Validation
+      const quoteForm = document.getElementById("quoteForm");
+      let quotePending = false;
+      let previousDraft;
+      let draftRef;
+
+      quoteForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (
+          quotePending ||
+          !document
+            .getElementById("quoteSuccessState")
+            .classList.contains("hidden")
+        )
+          return;
+        const submitError = document.getElementById("quoteSubmitError");
+        submitError.classList.add("hidden");
+        submitError.textContent = "";
+
+        const fullName = document.getElementById("fullName");
+        const email = document.getElementById("email");
+        const websiteUrl = document.getElementById("websiteUrl");
+        const serviceNeed = document.getElementById("serviceNeed");
+        const budgetScope = document.getElementById("budgetScope");
+        const projectDetails = document.getElementById("projectDetails");
+        const projectType = document.getElementById("projectType").value;
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const nameInvalid = fullName.value.trim().length < 2;
+        const emailInvalid = !email.validity.valid || !emailRegex.test(email.value.trim());
+        let urlInvalid = false;
+        if (websiteUrl.value.trim()) {
+          try {
+            const website = new URL(websiteUrl.value.trim());
+            urlInvalid = !["https:", "http:"].includes(website.protocol) || !!website.username || !!website.password;
+          } catch {
+            urlInvalid = true;
+          }
+        }
+        const serviceInvalid = !serviceNeed.value;
+        const detailsInvalid =
+          projectDetails.value.trim().length < 10 ||
+          projectDetails.value.length > 1000;
+
+        const fields = [
+          [fullName, "fullNameError", nameInvalid],
+          [email, "emailError", emailInvalid],
+          [websiteUrl, "websiteUrlError", urlInvalid],
+          [serviceNeed, "serviceNeedError", serviceInvalid],
+          [projectDetails, "detailsError", detailsInvalid],
+        ];
+
+        fields.forEach(([field, errorId, invalid]) => {
+          setFieldError(field, document.getElementById(errorId), invalid);
+        });
+
+        const firstInvalid = fields.find(([, , invalid]) => invalid);
+        if (firstInvalid) {
+          firstInvalid[0].focus();
+          return;
+        }
+
+        const submitBtn = document.getElementById("submitBtn");
+        const submitBtnText = document.getElementById("submitBtnText");
+        const submitSpinner = document.getElementById("submitSpinner");
+        const toggleNewBtn = document.getElementById("toggleNewBtn");
+        const toggleFixBtn = document.getElementById("toggleFixBtn");
+        const originalText = submitBtnText.textContent;
+
+        const projectTypeLabel =
+          projectType === "fix" ? "Website Fix" : "New Website";
+
+        const payload = {
+          projectType: projectTypeLabel,
+          name: fullName.value.trim(),
+          email: email.value.trim(),
+          url: websiteUrl.value.trim(),
+          industry: serviceNeed.value,
+          budget: budgetScope.value,
+          details: projectDetails.value.trim(),
+        };
+
+        const draft = JSON.stringify(payload);
+        if (draft !== previousDraft) {
+          draftRef = `WM-${Math.floor(1000 + Math.random() * 9000)}`;
+          previousDraft = draft;
+        }
+        payload.refId = draftRef;
+        quotePending = true;
+        submitBtn.disabled = true;
+        quoteForm.setAttribute("aria-busy", "true");
+        toggleNewBtn.disabled = true;
+        toggleFixBtn.disabled = true;
+        submitBtnText.textContent = "Sending request...";
+        submitSpinner.classList.remove("hidden");
+
+        try {
+          const res = await fetch("/api/quote", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+            signal: AbortSignal.timeout(15000),
+          });
+
+          const data = await res.json().catch(() => null);
+          // A 2xx HTML fallback is not a successful API submission.
+          if (!res.ok || data?.success !== true || data.error || data.ok === false) {
+            throw new Error("Could not send request. Please try again.");
+          }
+
+          document.getElementById("confirmName").textContent = payload.name;
+          document.getElementById("confirmEmail").textContent = payload.email;
+          document.getElementById("confirmRef").textContent = payload.refId;
+          document.getElementById("confirmType").textContent =
+            payload.projectType;
+          document.getElementById("confirmNeed").textContent = payload.industry;
+          document.getElementById("confirmBudget").textContent = payload.budget;
+
+          document.getElementById("quoteFormContainer").classList.add("hidden");
+          document
+            .getElementById("quoteSuccessState")
+            .classList.remove("hidden");
+          document.getElementById("quoteSuccessState").focus();
+        } catch (error) {
+          submitError.textContent =
+            "We could not confirm your request was sent. Please try again or email hello@wellmadewebstudio.com.";
+          submitError.classList.remove("hidden");
+        } finally {
+          quotePending = false;
+          quoteForm.removeAttribute("aria-busy");
+          submitBtn.disabled = false;
+          toggleNewBtn.disabled = false;
+          toggleFixBtn.disabled = false;
+          submitBtnText.textContent = originalText;
+          submitSpinner.classList.add("hidden");
+        }
+      });
+
+      // Reset form for another request
+      function resetQuoteForm() {
+        if (quotePending) return;
+        previousDraft = undefined;
+        quoteForm.reset();
+        const submitError = document.getElementById("quoteSubmitError");
+        submitError.textContent = "";
+        submitError.classList.add("hidden");
+        [
+          ["fullName", "fullNameError"],
+          ["email", "emailError"],
+          ["websiteUrl", "websiteUrlError"],
+          ["serviceNeed", "serviceNeedError"],
+          ["projectDetails", "detailsError"],
+        ].forEach(([fieldId, errorId]) => {
+          setFieldError(
+            document.getElementById(fieldId),
+            document.getElementById(errorId),
+            false,
+          );
+        });
+        charCountEl.textContent = "0 / 1000";
+        applyUrlParams();
+        document.getElementById("quoteSuccessState").classList.add("hidden");
+        document
+          .getElementById("quoteFormContainer")
+          .classList.remove("hidden");
+        document.getElementById("fullName").focus();
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,2221 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Wellmade Web Studio — Fast Websites & Fixes for Local Businesses
+    </title>
+    <!-- Google Fonts: Plus Jakarta Sans (Display) & Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              midnight: "#051126",
+              navy: "#0A1931",
+              cobalt: {
+                DEFAULT: "#1D6FF2",
+                hover: "#1558CC",
+                soft: "#EFF6FF",
+              },
+              cyanAccent: "#38BDF8",
+              ice: "#F8FAFC",
+              ink: {
+                DEFAULT: "#0F172A",
+                body: "#475569",
+                muted: "#64748B",
+              },
+            },
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+              sans: ["Inter", "system-ui", "sans-serif"],
+            },
+            boxShadow: {
+              card: "0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03)",
+              elevated:
+                "0 20px 40px -12px rgba(5, 17, 38, 0.18), 0 4px 12px rgba(5, 17, 38, 0.08)",
+              cobaltGlow: "0 10px 25px -5px rgba(29, 111, 242, 0.4)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      /* Subtle Blueprint Grid Pattern for Dark Navy Hero */
+      .blueprint-grid {
+        background-color: #051126;
+        background-image:
+          linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0.04) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.04) 1px,
+            transparent 1px
+          );
+        background-size: 40px 40px;
+      }
+
+      /* Smooth View Fade Transition */
+      .view-panel {
+        transition:
+          opacity 0.25s ease,
+          transform 0.25s ease;
+      }
+      .view-hidden {
+        display: none;
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      .view-active {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Accessible Focus Ring */
+      *:focus-visible {
+        outline: 2px solid #1d6ff2;
+        outline-offset: 2px;
+      }
+
+      /* Subtle Spinner Animation */
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .spinner {
+        animation: spin 0.7s linear infinite;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-white text-ink antialiased font-sans selection:bg-cobalt selection:text-white"
+  >
+    <!-- STICKY NAVIGATION HEADER -->
+    <header
+      class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4"
+      >
+        <!-- Brand Mark -->
+        <button
+          type="button"
+          onclick="switchView('landing')"
+          class="flex items-center gap-2.5 text-left group rounded-lg py-1"
+          aria-label="Wellmade Web Studio Home"
+        >
+          <span
+            class="w-8 h-8 rounded-lg bg-midnight flex items-center justify-center shadow-sm group-hover:bg-cobalt transition-colors"
+          >
+            <!-- Geometric Brand Icon -->
+            <svg
+              class="w-4.5 h-4.5 text-cyanAccent group-hover:text-white transition-colors"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="18" height="7" rx="1.5"></rect>
+            </svg>
+          </span>
+          <span class="flex items-baseline gap-2">
+            <span
+              class="font-display font-extrabold text-xl tracking-tight text-ink"
+              >wellmade<span class="text-cobalt">.</span></span
+            >
+            <span
+              class="hidden sm:inline-block text-[10px] font-semibold tracking-[0.18em] text-ink-muted uppercase border-l border-slate-300 pl-2"
+              >Web Studio</span
+            >
+          </span>
+        </button>
+
+        <!-- Desktop Nav Links -->
+        <nav
+          class="hidden md:flex items-center gap-7"
+          aria-label="Main navigation"
+        >
+          <button
+            type="button"
+            onclick="navigateToSection('includes')"
+            class="text-sm font-medium text-ink-body hover:text-ink transition-colors"
+          >
+            Services
+          </button>
+          <button
+            type="button"
+            onclick="navigateToSection('fixes')"
+            class="text-sm font-medium text-ink-body hover:text-ink transition-colors flex items-center gap-1.5"
+          >
+            Website Fixes
+            <span
+              class="text-[11px] font-semibold bg-cobalt-soft text-cobalt px-2 py-0.5 rounded-full"
+              >From $79</span
+            >
+          </button>
+          <button
+            type="button"
+            onclick="navigateToSection('process')"
+            class="text-sm font-medium text-ink-body hover:text-ink transition-colors"
+          >
+            Process
+          </button>
+          <button
+            type="button"
+            onclick="navigateToSection('pricing')"
+            class="text-sm font-medium text-ink-body hover:text-ink transition-colors"
+          >
+            Pricing
+          </button>
+        </nav>
+
+        <!-- Header Right Actions -->
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            onclick="switchView('quote', 'new')"
+            class="inline-flex items-center justify-center rounded-full bg-cobalt hover:bg-cobalt-hover active:scale-[0.98] text-white text-sm font-semibold px-5 py-2.5 transition-all shadow-sm hover:shadow-cobaltGlow"
+          >
+            Start a project
+          </button>
+          <!-- Mobile Menu Toggle -->
+          <button
+            type="button"
+            id="mobileMenuBtn"
+            onclick="toggleMobileMenu()"
+            class="md:hidden p-2 rounded-lg text-ink-body hover:text-ink hover:bg-slate-100 transition-colors"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M4 6h16M4 12h16M4 18h16"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Nav -->
+      <div
+        id="mobileMenu"
+        class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2 shadow-lg"
+      >
+        <button
+          type="button"
+          onclick="
+            navigateToSection('includes');
+            toggleMobileMenu();
+          "
+          class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-ink-body hover:bg-ice hover:text-ink"
+        >
+          Services
+        </button>
+        <button
+          type="button"
+          onclick="
+            navigateToSection('fixes');
+            toggleMobileMenu();
+          "
+          class="flex items-center justify-between w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-ink-body hover:bg-ice hover:text-ink"
+        >
+          <span>Website Fixes</span>
+          <span
+            class="text-[11px] font-semibold bg-cobalt-soft text-cobalt px-2 py-0.5 rounded-full"
+            >From $79</span
+          >
+        </button>
+        <button
+          type="button"
+          onclick="
+            navigateToSection('process');
+            toggleMobileMenu();
+          "
+          class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-ink-body hover:bg-ice hover:text-ink"
+        >
+          Process
+        </button>
+        <button
+          type="button"
+          onclick="
+            navigateToSection('pricing');
+            toggleMobileMenu();
+          "
+          class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-ink-body hover:bg-ice hover:text-ink"
+        >
+          Pricing
+        </button>
+      </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: LANDING PAGE                                      -->
+    <!-- ========================================================= -->
+    <main id="view-landing" class="view-panel view-active">
+      <!-- 1. HERO SECTION -->
+      <section class="blueprint-grid text-white relative overflow-hidden">
+        <!-- Subtle radial glow behind headline -->
+        <div
+          class="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 bg-cobalt/15 rounded-full blur-3xl"
+        ></div>
+
+        <div
+          class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28 relative z-10"
+        >
+          <div
+            class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center"
+          >
+            <!-- Left Copy Column -->
+            <div class="lg:col-span-7 space-y-6">
+              <div
+                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm"
+              >
+                <span class="w-2 h-2 rounded-full bg-cyanAccent"></span>
+                <span
+                  class="text-xs font-semibold tracking-widest uppercase text-cyanAccent"
+                  >Wellmade Web Studio</span
+                >
+              </div>
+
+              <h1
+                class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[56px] leading-[1.06] tracking-[-0.025em] text-white"
+              >
+                A fast website that gets the phone ringing.
+                <span class="text-cyanAccent">Live in 7 days.</span>
+              </h1>
+
+              <p
+                class="text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed"
+              >
+                Built for local service businesses. Written for your services
+                and the towns you serve, with click-to-call, clean mobile
+                design, and zero agency runaround. One flat price, no surprises.
+              </p>
+
+              <!-- Hero CTAs -->
+              <div class="pt-2 flex flex-col sm:flex-row sm:items-center gap-4">
+                <button
+                  type="button"
+                  onclick="switchView('quote', 'new')"
+                  class="inline-flex items-center justify-center rounded-full bg-cobalt hover:bg-cobalt-hover active:scale-[0.98] text-white font-semibold text-base px-7 py-3.5 transition-all shadow-cobaltGlow"
+                >
+                  Get a free website review
+                </button>
+                <div class="flex items-center gap-5 px-1">
+                  <button
+                    type="button"
+                    onclick="navigateToSection('fixes')"
+                    class="text-sm font-medium text-slate-200 hover:text-cyanAccent transition-colors inline-flex items-center gap-1"
+                  >
+                    Quick fixes from $79
+                    <span aria-hidden="true">&rsaquo;</span>
+                  </button>
+                  <button
+                    type="button"
+                    onclick="navigateToSection('pricing')"
+                    class="text-sm font-medium text-slate-200 hover:text-cyanAccent transition-colors inline-flex items-center gap-1"
+                  >
+                    See flat pricing <span aria-hidden="true">&rsaquo;</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Floating Card: 7-Day Launch Snapshot -->
+            <div class="lg:col-span-5">
+              <div
+                class="bg-white rounded-2xl shadow-elevated border border-slate-200/80 overflow-hidden text-ink"
+              >
+                <!-- Card Header -->
+                <div
+                  class="px-6 py-4 bg-ice border-b border-slate-200 flex items-center justify-between"
+                >
+                  <div class="flex items-center gap-2">
+                    <span
+                      class="w-2.5 h-2.5 rounded-full bg-emerald-500"
+                    ></span>
+                    <span class="font-display font-bold text-sm text-ink"
+                      >7-Day Launch Snapshot</span
+                    >
+                  </div>
+                  <span class="text-xs font-medium text-ink-muted"
+                    >Flat $895</span
+                  >
+                </div>
+
+                <!-- Timeline Rows -->
+                <div class="divide-y divide-slate-100">
+                  <div
+                    class="px-6 py-4 flex items-start justify-between gap-4 hover:bg-slate-50/70 transition-colors"
+                  >
+                    <div class="flex gap-3.5">
+                      <span
+                        class="text-xs font-bold text-cobalt bg-cobalt-soft px-2 py-1 rounded-md h-fit mt-0.5"
+                        >Day 1</span
+                      >
+                      <div>
+                        <p class="font-display font-bold text-sm text-ink">
+                          30-minute kickoff call
+                        </p>
+                        <p class="text-xs text-ink-body mt-0.5 leading-relaxed">
+                          We cover your services, service area, and what makes
+                          customers choose you.
+                        </p>
+                      </div>
+                    </div>
+                    <span
+                      class="shrink-0 text-[11px] font-semibold bg-slate-100 text-ink-body px-2.5 py-1 rounded-full"
+                      >Copy written</span
+                    >
+                  </div>
+
+                  <div
+                    class="px-6 py-4 flex items-start justify-between gap-4 hover:bg-slate-50/70 transition-colors"
+                  >
+                    <div class="flex gap-3.5">
+                      <span
+                        class="text-xs font-bold text-cobalt bg-cobalt-soft px-2 py-1 rounded-md h-fit mt-0.5"
+                        >Day 4</span
+                      >
+                      <div>
+                        <p class="font-display font-bold text-sm text-ink">
+                          Live preview link
+                        </p>
+                        <p class="text-xs text-ink-body mt-0.5 leading-relaxed">
+                          Click through your real site on phone and desktop.
+                          Request one clean round of edits.
+                        </p>
+                      </div>
+                    </div>
+                    <span
+                      class="shrink-0 text-[11px] font-semibold bg-cobalt-soft text-cobalt px-2.5 py-1 rounded-full"
+                      >Review</span
+                    >
+                  </div>
+
+                  <div
+                    class="px-6 py-4 flex items-start justify-between gap-4 hover:bg-slate-50/70 transition-colors"
+                  >
+                    <div class="flex gap-3.5">
+                      <span
+                        class="text-xs font-bold text-cobalt bg-cobalt-soft px-2 py-1 rounded-md h-fit mt-0.5"
+                        >Day 7</span
+                      >
+                      <div>
+                        <p class="font-display font-bold text-sm text-ink">
+                          Launch + Google setup
+                        </p>
+                        <p class="text-xs text-ink-body mt-0.5 leading-relaxed">
+                          Custom domain connected, SSL live, Analytics &amp;
+                          Search Console verified.
+                        </p>
+                      </div>
+                    </div>
+                    <span
+                      class="shrink-0 text-[11px] font-semibold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full"
+                      >Live</span
+                    >
+                  </div>
+                </div>
+
+                <!-- Card Footer Guarantee -->
+                <div
+                  class="px-6 py-3.5 bg-midnight text-white flex items-center gap-3"
+                >
+                  <svg
+                    class="w-4 h-4 text-cyanAccent shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                    ></path>
+                  </svg>
+                  <p class="text-xs text-slate-200">
+                    No surprise bills. No junior subcontractors. You own 100% of
+                    the code.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. TRUST / PROOF STRIP -->
+      <section class="bg-ice border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            <div class="flex items-center gap-2.5">
+              <span
+                class="w-6 h-6 rounded-full bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0"
+              >
+                <svg
+                  class="w-3.5 h-3.5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M5 13l4 4L19 7"
+                  ></path>
+                </svg>
+              </span>
+              <span class="text-sm font-semibold text-ink"
+                >Flat upfront pricing</span
+              >
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span
+                class="w-6 h-6 rounded-full bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0"
+              >
+                <svg
+                  class="w-3.5 h-3.5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M5 13l4 4L19 7"
+                  ></path>
+                </svg>
+              </span>
+              <span class="text-sm font-semibold text-ink">Live in 7 days</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span
+                class="w-6 h-6 rounded-full bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0"
+              >
+                <svg
+                  class="w-3.5 h-3.5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M5 13l4 4L19 7"
+                  ></path>
+                </svg>
+              </span>
+              <span class="text-sm font-semibold text-ink"
+                >100% code &amp; domain ownership</span
+              >
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span
+                class="w-6 h-6 rounded-full bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0"
+              >
+                <svg
+                  class="w-3.5 h-3.5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M5 13l4 4L19 7"
+                  ></path>
+                </svg>
+              </span>
+              <span class="text-sm font-semibold text-ink"
+                >Direct senior engineer</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. BENEFITS / WHAT EVERY SITE INCLUDES -->
+      <section id="includes" class="bg-white py-20 sm:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div
+            class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start"
+          >
+            <!-- Left Deliverables Checklist -->
+            <div class="lg:col-span-7">
+              <p
+                class="text-xs font-bold tracking-[0.16em] uppercase text-cobalt mb-3"
+              >
+                What You Get
+              </p>
+              <h2
+                class="font-display font-extrabold text-3xl sm:text-4xl tracking-[-0.025em] text-ink"
+              >
+                What every site includes
+              </h2>
+              <p class="text-ink-body text-base sm:text-lg mt-3 mb-8 max-w-xl">
+                Everything a local service business actually needs to turn
+                searches into calls—with zero bloated add-ons or AI gimmicks.
+              </p>
+
+              <ul class="space-y-4">
+                <li class="flex items-start gap-3.5">
+                  <span
+                    class="mt-0.5 w-6 h-6 rounded-full bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0"
+                  >
+                    <svg
+                      class="w-3.5 h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M5 13l4 4L19 7"
+                      ></path>
+                    </svg>
+                  </span>
+                  <div>
+                    <span class="font-semibold text-ink">5–7 custom pages</span>
+                    <span class="text-ink-body">
+                      — Home, a dedicated page per main service, about, reviews,
+                      and contact.</span
+                    >
+                  </div>
+                </li>
+                <li class="flex items-start gap-3.5">
+                  <span
+                    class="mt-0.5 w-6 h-6 rounded-full bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0"
+                  >
+                    <svg
+                      class="w-3.5 h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M5 13l4 4L19 7"
+                      ></path>
+                    </svg>
+                  </span>
+                  <div>
+                    <span class="font-semibold text-ink"
+                      >Click-to-call &amp; quote/booking form</span
+                    >
+                    <span class="text-ink-body">
+                      — placed cleanly on every page so mobile visitors convert
+                      fast.</span
+                    >
+                  </div>
+                </li>
+                <li class="flex items-start gap-3.5">
+                  <span
+                    class="mt-0.5 w-6 h-6 rounded-full bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0"
+                  >
+                    <svg
+                      class="w-3.5 h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M5 13l4 4L19 7"
+                      ></path>
+                    </svg>
+                  </span>
+                  <div>
+                    <span class="font-semibold text-ink"
+                      >Mobile-first &amp; sub-1s load</span
+                    >
+                    <span class="text-ink-body">
+                      — clean static code hosted on the edge, zero sluggish page
+                      builders.</span
+                    >
+                  </div>
+                </li>
+                <li class="flex items-start gap-3.5">
+                  <span
+                    class="mt-0.5 w-6 h-6 rounded-full bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0"
+                  >
+                    <svg
+                      class="w-3.5 h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M5 13l4 4L19 7"
+                      ></path>
+                    </svg>
+                  </span>
+                  <div>
+                    <span class="font-semibold text-ink">Local SEO basics</span>
+                    <span class="text-ink-body">
+                      — proper service/town structure, local schema markup,
+                      metadata, and clean URLs.</span
+                    >
+                  </div>
+                </li>
+                <li class="flex items-start gap-3.5">
+                  <span
+                    class="mt-0.5 w-6 h-6 rounded-full bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0"
+                  >
+                    <svg
+                      class="w-3.5 h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M5 13l4 4L19 7"
+                      ></path>
+                    </svg>
+                  </span>
+                  <div>
+                    <span class="font-semibold text-ink"
+                      >Google Analytics &amp; Search Console</span
+                    >
+                    <span class="text-ink-body">
+                      — wired up before launch so you can see exactly what
+                      brings calls.</span
+                    >
+                  </div>
+                </li>
+                <li class="flex items-start gap-3.5">
+                  <span
+                    class="mt-0.5 w-6 h-6 rounded-full bg-cobalt-soft text-cobalt flex items-center justify-center shrink-0"
+                  >
+                    <svg
+                      class="w-3.5 h-3.5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M5 13l4 4L19 7"
+                      ></path>
+                    </svg>
+                  </span>
+                  <div>
+                    <span class="font-semibold text-ink"
+                      >Full accessibility</span
+                    >
+                    <span class="text-ink-body">
+                      — high-contrast readability, labeled forms, and full
+                      keyboard navigation.</span
+                    >
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Right "How It Goes" 4-Step Card -->
+            <div id="process" class="lg:col-span-5 scroll-mt-24">
+              <div
+                class="bg-ice rounded-2xl border border-slate-200 p-7 sm:p-8 shadow-card"
+              >
+                <h3 class="font-display font-bold text-xl text-ink mb-6">
+                  How it goes
+                </h3>
+                <ol class="space-y-5">
+                  <li class="flex gap-4">
+                    <span
+                      class="w-7 h-7 rounded-full bg-white border border-slate-200 text-cobalt font-display font-bold text-xs flex items-center justify-center shrink-0 shadow-sm"
+                      >1</span
+                    >
+                    <div>
+                      <p class="font-semibold text-ink text-sm">
+                        Day 1 — Kickoff call
+                      </p>
+                      <p class="text-sm text-ink-body mt-0.5">
+                        A focused 30-minute call about your business, services,
+                        and customers.
+                      </p>
+                    </div>
+                  </li>
+                  <li class="flex gap-4">
+                    <span
+                      class="w-7 h-7 rounded-full bg-white border border-slate-200 text-cobalt font-display font-bold text-xs flex items-center justify-center shrink-0 shadow-sm"
+                      >2</span
+                    >
+                    <div>
+                      <p class="font-semibold text-ink text-sm">
+                        Days 2–4 — Copy &amp; build
+                      </p>
+                      <p class="text-sm text-ink-body mt-0.5">
+                        We write plain-English copy and build your responsive
+                        site on a fast stack.
+                      </p>
+                    </div>
+                  </li>
+                  <li class="flex gap-4">
+                    <span
+                      class="w-7 h-7 rounded-full bg-white border border-slate-200 text-cobalt font-display font-bold text-xs flex items-center justify-center shrink-0 shadow-sm"
+                      >3</span
+                    >
+                    <div>
+                      <p class="font-semibold text-ink text-sm">
+                        Day 5 — Live review
+                      </p>
+                      <p class="text-sm text-ink-body mt-0.5">
+                        You click through your preview link and share one round
+                        of tweaks.
+                      </p>
+                    </div>
+                  </li>
+                  <li class="flex gap-4">
+                    <span
+                      class="w-7 h-7 rounded-full bg-white border border-slate-200 text-cobalt font-display font-bold text-xs flex items-center justify-center shrink-0 shadow-sm"
+                      >4</span
+                    >
+                    <div>
+                      <p class="font-semibold text-ink text-sm">
+                        Day 7 — Launch &amp; handoff
+                      </p>
+                      <p class="text-sm text-ink-body mt-0.5">
+                        We launch on your domain, verify Google setup, and hand
+                        over full ownership.
+                      </p>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. ENTRY WEDGE: WEBSITE FIXES & IMMEDIATE REPAIRS -->
+      <section
+        id="fixes"
+        class="bg-ice py-20 sm:py-24 border-y border-slate-200 scroll-mt-16"
+      >
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div
+            class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10"
+          >
+            <div>
+              <p
+                class="text-xs font-bold tracking-[0.16em] uppercase text-cobalt mb-2"
+              >
+                No Redesign Required
+              </p>
+              <h2
+                class="font-display font-extrabold text-3xl sm:text-4xl tracking-[-0.025em] text-ink"
+              >
+                Quick fixes. Fixed upfront pricing.
+              </h2>
+              <p class="text-ink-body text-base mt-2.5 max-w-2xl">
+                You don't need to rebuild your entire site just to fix what's
+                broken. We handle small, clearly scoped repairs fast with zero
+                upselling.
+              </p>
+            </div>
+            <div
+              class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-ink shadow-sm self-start md:self-auto"
+            >
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              Accepting quick fixes
+            </div>
+          </div>
+
+          <!-- 4 Modular Fix Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Card 1 -->
+            <div
+              class="bg-white rounded-xl border border-slate-200 p-6 shadow-card hover:shadow-md hover:border-cobalt/50 hover:-translate-y-0.5 transition-all flex flex-col justify-between"
+            >
+              <div>
+                <div
+                  class="w-10 h-10 rounded-lg bg-cobalt-soft text-cobalt flex items-center justify-center mb-4"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                  >
+                    <rect
+                      x="7"
+                      y="2"
+                      width="10"
+                      height="20"
+                      rx="2"
+                      ry="2"
+                    ></rect>
+                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                  </svg>
+                </div>
+                <h3 class="font-display font-bold text-base text-ink mb-2">
+                  Mobile Layout Repairs
+                </h3>
+                <p class="text-sm text-ink-body leading-relaxed">
+                  Elements overlapping, text overflowing off-screen, or menus
+                  that refuse to open cleanly on phones.
+                </p>
+              </div>
+              <div
+                class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs"
+              >
+                <span class="text-ink-muted">24–48 hrs</span>
+                <span class="font-display font-bold text-ink">$79–$149</span>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div
+              class="bg-white rounded-xl border border-slate-200 p-6 shadow-card hover:shadow-md hover:border-cobalt/50 hover:-translate-y-0.5 transition-all flex flex-col justify-between"
+            >
+              <div>
+                <div
+                  class="w-10 h-10 rounded-lg bg-cobalt-soft text-cobalt flex items-center justify-center mb-4"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M13 10V3L4 14h7v7l9-11h-7z"
+                    ></path>
+                  </svg>
+                </div>
+                <h3 class="font-display font-bold text-base text-ink mb-2">
+                  Speed &amp; Core Web Vitals
+                </h3>
+                <p class="text-sm text-ink-body leading-relaxed">
+                  Sluggish load times, bloated scripts, oversized images, or
+                  failing Google mobile speed audits.
+                </p>
+              </div>
+              <div
+                class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs"
+              >
+                <span class="text-ink-muted">1–3 days</span>
+                <span class="font-display font-bold text-ink">$149–$299</span>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div
+              class="bg-white rounded-xl border border-slate-200 p-6 shadow-card hover:shadow-md hover:border-cobalt/50 hover:-translate-y-0.5 transition-all flex flex-col justify-between"
+            >
+              <div>
+                <div
+                  class="w-10 h-10 rounded-lg bg-cobalt-soft text-cobalt flex items-center justify-center mb-4"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                    ></path>
+                  </svg>
+                </div>
+                <h3 class="font-display font-bold text-base text-ink mb-2">
+                  Header, Nav &amp; Form Fixes
+                </h3>
+                <p class="text-sm text-ink-body leading-relaxed">
+                  Broken contact forms, leads not delivering to your inbox,
+                  sticky nav bugs, or dead CTA buttons.
+                </p>
+              </div>
+              <div
+                class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs"
+              >
+                <span class="text-ink-muted">24–48 hrs</span>
+                <span class="font-display font-bold text-ink">$99–$199</span>
+              </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div
+              class="bg-white rounded-xl border border-slate-200 p-6 shadow-card hover:shadow-md hover:border-cobalt/50 hover:-translate-y-0.5 transition-all flex flex-col justify-between"
+            >
+              <div>
+                <div
+                  class="w-10 h-10 rounded-lg bg-cobalt-soft text-cobalt flex items-center justify-center mb-4"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                    ></path>
+                  </svg>
+                </div>
+                <h3 class="font-display font-bold text-base text-ink mb-2">
+                  Content &amp; Design Refresh
+                </h3>
+                <p class="text-sm text-ink-body leading-relaxed">
+                  Swapping outdated copy, updating pricing or photos, aligning
+                  inconsistent fonts, and adding fresh sections.
+                </p>
+              </div>
+              <div
+                class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs"
+              >
+                <span class="text-ink-muted">2–4 days</span>
+                <span class="font-display font-bold text-ink">$129–$249</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Callout Strip -->
+          <div
+            class="mt-8 bg-white rounded-xl border border-slate-200 px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-card"
+          >
+            <div>
+              <p class="font-display font-bold text-ink text-base">
+                Have one annoying bug?
+              </p>
+              <p class="text-sm text-ink-body mt-0.5">
+                Send your URL and a quick description. We'll reply with a clear
+                scope and fixed price within 1 business day.
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="switchView('quote', 'fix')"
+              class="shrink-0 inline-flex items-center justify-center rounded-full bg-midnight hover:bg-cobalt text-white text-sm font-semibold px-6 py-3 transition-colors"
+            >
+              Request a quick fix &rarr;
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. FLAT PRICING SECTION -->
+      <section id="pricing" class="bg-white py-20 sm:py-24 scroll-mt-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <p
+              class="text-xs font-bold tracking-[0.16em] uppercase text-cobalt mb-2"
+            >
+              Simple Pricing
+            </p>
+            <h2
+              class="font-display font-extrabold text-3xl sm:text-4xl tracking-[-0.025em] text-ink"
+            >
+              One clear price. Zero surprises.
+            </h2>
+            <p class="text-ink-body text-base mt-3">
+              No bloated agency retainers. Pay once for a clean, fast site—or
+              start small with a single repair.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+            <!-- Tier 1: Quick Fix -->
+            <div
+              class="bg-white rounded-2xl border border-slate-200 p-7 flex flex-col justify-between shadow-card hover:border-slate-300 transition-colors"
+            >
+              <div>
+                <p
+                  class="text-sm font-bold text-ink-muted uppercase tracking-wider"
+                >
+                  Quick Fix
+                </p>
+                <div class="mt-4 flex items-baseline gap-1">
+                  <span class="text-sm font-medium text-ink-muted">From</span>
+                  <span class="font-display font-extrabold text-4xl text-ink"
+                    >$79</span
+                  >
+                  <span class="text-sm text-ink-muted ml-1">flat</span>
+                </div>
+                <p class="text-sm text-ink-body mt-3">
+                  Targeted repairs for your existing website—mobile glitches,
+                  broken forms, or speed cleanups.
+                </p>
+
+                <ul class="mt-6 space-y-3 text-sm text-ink-body">
+                  <li class="flex items-center gap-2.5">
+                    <svg
+                      class="w-4 h-4 text-cobalt shrink-0"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M5 13l4 4L19 7"
+                      ></path>
+                    </svg>
+                    Written scope before work starts
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg
+                      class="w-4 h-4 text-cobalt shrink-0"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M5 13l4 4L19 7"
+                      ></path>
+                    </svg>
+                    24–72 hour typical turnaround
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg
+                      class="w-4 h-4 text-cobalt shrink-0"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M5 13l4 4L19 7"
+                      ></path>
+                    </svg>
+                    Zero upselling or retainers
+                  </li>
+                </ul>
+              </div>
+
+              <button
+                type="button"
+                onclick="switchView('quote', 'fix')"
+                class="mt-8 w-full rounded-full border-2 border-slate-200 hover:border-midnight hover:bg-midnight hover:text-white text-ink font-semibold text-sm py-3 transition-all"
+              >
+                Request a fix
+              </button>
+            </div>
+
+            <!-- Tier 2: Local Business Website (Highlighted) -->
+            <div
+              class="bg-white rounded-2xl border-2 border-cobalt p-7 flex flex-col justify-between shadow-elevated relative"
+            >
+              <span
+                class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-cobalt text-white text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm"
+              >
+                Most Popular
+              </span>
+              <div>
+                <p
+                  class="text-sm font-bold text-cobalt uppercase tracking-wider"
+                >
+                  Local Business Website
+                </p>
+                <div class="mt-4 flex items-baseline gap-1">
+                  <span class="font-display font-extrabold text-5xl text-ink"
+                    >$895</span
+                  >
+                  <span class="text-sm text-ink-muted ml-1">flat</span>
+                </div>
+                <p class="text-sm text-ink-body mt-3">
+                  A complete, fast, mobile-first website designed to get your
+                  phone ringing—live in 7 days.
+                </p>
+
+                <ul class="mt-6 space-y-3 text-sm text-ink">
+                  <li class="flex items-center gap-2.5">
+                    <svg
+                      class="w-4 h-4 text-cobalt shrink-0"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M5 13l4 4L19 7"
+                      ></path>
+                    </svg>
+                    5–7 custom responsive pages
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg
+                      class="w-4 h-4 text-cobalt shrink-0"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M5 13l4 4L19 7"
+                      ></path>
+                    </svg>
+                    Plain-English copy written for you
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg
+                      class="w-4 h-4 text-cobalt shrink-0"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M5 13l4 4L19 7"
+                      ></path>
+                    </svg>
+                    Click-to-call &amp; quote form
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg
+                      class="w-4 h-4 text-cobalt shrink-0"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M5 13l4 4L19 7"
+                      ></path>
+                    </svg>
+                    Local SEO, Analytics &amp; Search Console
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg
+                      class="w-4 h-4 text-cobalt shrink-0"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M5 13l4 4L19 7"
+                      ></path>
+                    </svg>
+                    100% code &amp; domain ownership
+                  </li>
+                </ul>
+              </div>
+
+              <button
+                type="button"
+                onclick="switchView('quote', 'new')"
+                class="mt-8 w-full rounded-full bg-cobalt hover:bg-cobalt-hover active:scale-[0.98] text-white font-semibold text-sm py-3.5 transition-all shadow-cobaltGlow"
+              >
+                Start your website
+              </button>
+            </div>
+
+            <!-- Tier 3: Optional Care Plan -->
+            <div
+              class="bg-white rounded-2xl border border-slate-200 p-7 flex flex-col justify-between shadow-card hover:border-slate-300 transition-colors"
+            >
+              <div>
+                <p
+                  class="text-sm font-bold text-ink-muted uppercase tracking-wider"
+                >
+                  Optional Care Plan
+                </p>
+                <div class="mt-4 flex items-baseline gap-1">
+                  <span class="font-display font-extrabold text-4xl text-ink"
+                    >$79</span
+                  >
+                  <span class="text-sm text-ink-muted ml-1">/month</span>
+                </div>
+                <p class="text-sm text-ink-body mt-3">
+                  Completely optional. Cancel anytime. For owners who want edits
+                  handled without lifting a finger.
+                </p>
+
+                <ul class="mt-6 space-y-3 text-sm text-ink-body">
+                  <li class="flex items-center gap-2.5">
+                    <svg
+                      class="w-4 h-4 text-cobalt shrink-0"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M5 13l4 4L19 7"
+                      ></path>
+                    </svg>
+                    Unlimited small text &amp; photo edits
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg
+                      class="w-4 h-4 text-cobalt shrink-0"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M5 13l4 4L19 7"
+                      ></path>
+                    </svg>
+                    Uptime &amp; SSL monitoring
+                  </li>
+                  <li class="flex items-center gap-2.5">
+                    <svg
+                      class="w-4 h-4 text-cobalt shrink-0"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M5 13l4 4L19 7"
+                      ></path>
+                    </svg>
+                    Priority email support
+                  </li>
+                </ul>
+              </div>
+
+              <button
+                type="button"
+                onclick="switchView('quote', 'new')"
+                class="mt-8 w-full rounded-full border-2 border-slate-200 hover:border-midnight hover:bg-midnight hover:text-white text-ink font-semibold text-sm py-3 transition-all"
+              >
+                Ask about care plan
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. FINAL CTA BAND -->
+      <section class="blueprint-grid text-white py-20 sm:py-24">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2
+            class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-[-0.025em] leading-tight"
+          >
+            Ready for a site that actually pulls its weight?
+          </h2>
+          <p class="text-slate-300 text-base sm:text-lg mt-4 max-w-xl mx-auto">
+            Tell us about your business or the fix you need. You'll get a
+            straightforward plan and exact price within one business day.
+          </p>
+          <div
+            class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4"
+          >
+            <button
+              type="button"
+              onclick="switchView('quote', 'new')"
+              class="w-full sm:w-auto rounded-full bg-cobalt hover:bg-cobalt-hover active:scale-[0.98] text-white font-semibold text-base px-8 py-4 transition-all shadow-cobaltGlow"
+            >
+              Start your project
+            </button>
+            <button
+              type="button"
+              onclick="switchView('quote', 'fix')"
+              class="w-full sm:w-auto rounded-full border border-white/25 hover:border-white hover:bg-white/10 text-white font-semibold text-base px-8 py-4 transition-all"
+            >
+              Request a quick fix
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: QUOTE REQUEST PAGE                                -->
+    <!-- ========================================================= -->
+    <main
+      id="view-quote"
+      class="view-panel view-hidden bg-ice min-h-[calc(100vh-80px)]"
+    >
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+        <!-- Back Link -->
+        <button
+          type="button"
+          onclick="switchView('landing')"
+          class="inline-flex items-center gap-2 text-sm font-medium text-ink-body hover:text-cobalt mb-8 transition-colors"
+        >
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M10 19l-7-7m0 0l7-7m-7 7h18"
+            ></path>
+          </svg>
+          Back to home
+        </button>
+
+        <div
+          class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start"
+        >
+          <!-- Left Info Column -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <p
+                class="text-xs font-bold tracking-[0.16em] uppercase text-cobalt mb-2"
+              >
+                Start a Project
+              </p>
+              <h1
+                class="font-display font-extrabold text-3xl sm:text-4xl tracking-[-0.025em] text-ink"
+              >
+                Tell us what you need.
+              </h1>
+              <p class="text-ink-body text-base mt-3 leading-relaxed">
+                Whether you need a brand-new local business site live in 7 days
+                or a quick repair on your current one, share a few details below
+                and we'll get right back to you.
+              </p>
+            </div>
+
+            <!-- What Happens Next Card -->
+            <div
+              class="bg-white rounded-2xl border border-slate-200 p-6 shadow-card"
+            >
+              <h2
+                class="font-display font-bold text-base text-ink mb-4 flex items-center gap-2"
+              >
+                <svg
+                  class="w-5 h-5 text-cobalt"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  ></path>
+                </svg>
+                What happens next
+              </h2>
+              <ol class="space-y-4 text-sm">
+                <li class="flex gap-3">
+                  <span class="font-display font-bold text-cobalt">1.</span>
+                  <span class="text-ink-body"
+                    ><strong class="text-ink">Plain-English review</strong>
+                    within 1 business day.</span
+                  >
+                </li>
+                <li class="flex gap-3">
+                  <span class="font-display font-bold text-cobalt">2.</span>
+                  <span class="text-ink-body"
+                    ><strong class="text-ink"
+                      >Exact fixed price &amp; timeline</strong
+                    >
+                    with zero hidden fees.</span
+                  >
+                </li>
+                <li class="flex gap-3">
+                  <span class="font-display font-bold text-cobalt">3.</span>
+                  <span class="text-ink-body"
+                    ><strong class="text-ink">You decide</strong> whether to
+                    move forward—zero pressure.</span
+                  >
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Right Form Card -->
+          <div class="lg:col-span-7">
+            <div
+              class="bg-white rounded-2xl border border-slate-200 shadow-elevated p-6 sm:p-8"
+            >
+              <!-- ACTIVE FORM CONTAINER -->
+              <div id="quoteFormContainer">
+                <!-- Segmented Toggle Switch -->
+                <div
+                  class="bg-ice p-1.5 rounded-xl border border-slate-200 grid grid-cols-2 gap-1.5 mb-7"
+                  role="tablist"
+                  aria-label="Project type"
+                >
+                  <button
+                    type="button"
+                    id="toggleNewBtn"
+                    role="tab"
+                    aria-selected="true"
+                    onclick="setProjectType('new')"
+                    class="py-2.5 px-3 rounded-lg text-sm font-semibold transition-all bg-midnight text-white shadow-sm"
+                  >
+                    New Website ($895)
+                  </button>
+                  <button
+                    type="button"
+                    id="toggleFixBtn"
+                    role="tab"
+                    aria-selected="false"
+                    onclick="setProjectType('fix')"
+                    class="py-2.5 px-3 rounded-lg text-sm font-semibold transition-all text-ink-body hover:text-ink"
+                  >
+                    Website Fix (From $79)
+                  </button>
+                </div>
+
+                <form id="quoteForm" novalidate class="space-y-5">
+                  <input
+                    type="hidden"
+                    id="projectType"
+                    name="projectType"
+                    value="new"
+                  />
+
+                  <!-- Contact Info Group -->
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label
+                        for="fullName"
+                        class="block text-sm font-semibold text-ink mb-1.5"
+                        >Full name <span class="text-red-500">*</span></label
+                      >
+                      <input
+                        type="text"
+                        id="fullName"
+                        name="fullName"
+                        required
+                        placeholder="Alex Morgan"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 transition-all"
+                        aria-describedby="fullNameError"
+                      />
+                      <p
+                        id="fullNameError"
+                        class="hidden mt-1.5 text-xs font-medium text-red-600"
+                        role="alert"
+                      >
+                        Please enter your full name.
+                      </p>
+                    </div>
+
+                    <div>
+                      <label
+                        for="email"
+                        class="block text-sm font-semibold text-ink mb-1.5"
+                        >Email address
+                        <span class="text-red-500">*</span></label
+                      >
+                      <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        required
+                        placeholder="alex@yourbusiness.com"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 transition-all"
+                        aria-describedby="emailError"
+                      />
+                      <p
+                        id="emailError"
+                        class="hidden mt-1.5 text-xs font-medium text-red-600"
+                        role="alert"
+                      >
+                        Please enter a valid email address.
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Website URL -->
+                  <div>
+                    <label
+                      for="websiteUrl"
+                      class="block text-sm font-semibold text-ink mb-1.5"
+                      >Current website URL
+                      <span class="text-ink-muted font-normal"
+                        >(optional)</span
+                      ></label
+                    >
+                    <input
+                      type="url"
+                      id="websiteUrl"
+                      name="websiteUrl"
+                      placeholder="https://yourbusiness.com"
+                      class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 transition-all"
+                    />
+                    <p class="mt-1 text-xs text-ink-muted">
+                      Leave blank if you don't have a website yet.
+                    </p>
+                  </div>
+
+                  <!-- Service Type & Budget -->
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label
+                        for="serviceType"
+                        class="block text-sm font-semibold text-ink mb-1.5"
+                        >Business / service type
+                        <span class="text-red-500">*</span></label
+                      >
+                      <select
+                        id="serviceType"
+                        name="serviceType"
+                        required
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 transition-all"
+                        aria-describedby="serviceTypeError"
+                      >
+                        <option value="">Select your industry...</option>
+                        <option
+                          value="Home Services (HVAC, Plumbing, Electrical)"
+                        >
+                          Home Services (HVAC, Plumbing, etc.)
+                        </option>
+                        <option value="Contracting / Roofing / Landscaping">
+                          Contracting / Roofing / Landscaping
+                        </option>
+                        <option value="Medical / Dental / Wellness">
+                          Medical / Dental / Wellness
+                        </option>
+                        <option value="Auto Repair / Detailing">
+                          Auto Repair / Detailing
+                        </option>
+                        <option value="Professional Services (Law, Accounting)">
+                          Professional Services (Law, CPA)
+                        </option>
+                        <option value="Other Local Business">
+                          Other Local Business
+                        </option>
+                      </select>
+                      <p
+                        id="serviceTypeError"
+                        class="hidden mt-1.5 text-xs font-medium text-red-600"
+                        role="alert"
+                      >
+                        Please select a business type.
+                      </p>
+                    </div>
+
+                    <div>
+                      <label
+                        for="budget"
+                        class="block text-sm font-semibold text-ink mb-1.5"
+                        >Approximate budget
+                        <span class="text-ink-muted font-normal"
+                          >(optional)</span
+                        ></label
+                      >
+                      <select
+                        id="budget"
+                        name="budget"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 transition-all"
+                      >
+                        <!-- Populated dynamically via JS -->
+                      </select>
+                    </div>
+                  </div>
+
+                  <!-- Timeline Radio Group -->
+                  <div>
+                    <span class="block text-sm font-semibold text-ink mb-2"
+                      >Ideal timeline</span
+                    >
+                    <div class="grid grid-cols-3 gap-2.5">
+                      <label class="cursor-pointer">
+                        <input
+                          type="radio"
+                          name="timeline"
+                          value="ASAP (This week)"
+                          class="peer sr-only"
+                          checked
+                        />
+                        <div
+                          class="text-center text-xs sm:text-sm font-medium py-2.5 px-2 rounded-lg border border-slate-300 text-ink-body peer-checked:border-cobalt peer-checked:bg-cobalt-soft peer-checked:text-cobalt transition-all"
+                        >
+                          ASAP
+                        </div>
+                      </label>
+                      <label class="cursor-pointer">
+                        <input
+                          type="radio"
+                          name="timeline"
+                          value="Within 2–4 weeks"
+                          class="peer sr-only"
+                        />
+                        <div
+                          class="text-center text-xs sm:text-sm font-medium py-2.5 px-2 rounded-lg border border-slate-300 text-ink-body peer-checked:border-cobalt peer-checked:bg-cobalt-soft peer-checked:text-cobalt transition-all"
+                        >
+                          2–4 weeks
+                        </div>
+                      </label>
+                      <label class="cursor-pointer">
+                        <input
+                          type="radio"
+                          name="timeline"
+                          value="Flexible / Exploring"
+                          class="peer sr-only"
+                        />
+                        <div
+                          class="text-center text-xs sm:text-sm font-medium py-2.5 px-2 rounded-lg border border-slate-300 text-ink-body peer-checked:border-cobalt peer-checked:bg-cobalt-soft peer-checked:text-cobalt transition-all"
+                        >
+                          Flexible
+                        </div>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!-- Description Textarea -->
+                  <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                      <label
+                        for="description"
+                        id="descriptionLabel"
+                        class="block text-sm font-semibold text-ink"
+                        >Project goals &amp; details
+                        <span class="text-red-500">*</span></label
+                      >
+                      <span id="charCount" class="text-xs text-ink-muted"
+                        >0 / 1000</span
+                      >
+                    </div>
+                    <textarea
+                      id="description"
+                      name="description"
+                      rows="4"
+                      maxlength="1000"
+                      required
+                      placeholder="Tell us about the services you offer, the towns you serve, or what you'd like to improve..."
+                      class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 transition-all resize-y"
+                      aria-describedby="descriptionError"
+                    ></textarea>
+                    <p
+                      id="descriptionError"
+                      class="hidden mt-1.5 text-xs font-medium text-red-600"
+                      role="alert"
+                    >
+                      Please share a brief description (at least 10 characters).
+                    </p>
+                  </div>
+
+                  <!-- Submit Button -->
+                  <button
+                    type="submit"
+                    id="submitBtn"
+                    class="w-full rounded-full bg-cobalt hover:bg-cobalt-hover active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed text-white font-semibold text-base py-3.5 transition-all shadow-cobaltGlow flex items-center justify-center gap-2"
+                  >
+                    <span id="submitBtnText">Send request</span>
+                    <svg
+                      id="submitSpinner"
+                      class="hidden w-5 h-5 text-white spinner"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                    >
+                      <circle
+                        class="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        stroke-width="4"
+                      ></circle>
+                      <path
+                        class="opacity-75"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 018-8v8H4z"
+                      ></path>
+                    </svg>
+                  </button>
+                </form>
+              </div>
+
+              <!-- SUCCESS CONFIRMATION STATE -->
+              <div id="quoteSuccessState" class="hidden py-6 text-center">
+                <div
+                  class="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-5"
+                >
+                  <svg
+                    class="w-8 h-8"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M5 13l4 4L19 7"
+                    ></path>
+                  </svg>
+                </div>
+                <h2 class="font-display font-extrabold text-2xl text-ink">
+                  Request received
+                </h2>
+                <p class="text-sm text-ink-body mt-2 max-w-md mx-auto">
+                  Thanks,
+                  <span id="confirmName" class="font-semibold text-ink"></span>.
+                  We'll review your details and reply to
+                  <span id="confirmEmail" class="font-semibold text-ink"></span>
+                  within 1 business day.
+                </p>
+
+                <!-- Summary Box -->
+                <div
+                  class="mt-6 bg-ice rounded-xl border border-slate-200 p-4 text-left text-sm space-y-2 max-w-md mx-auto"
+                >
+                  <div class="flex justify-between">
+                    <span class="text-ink-muted">Reference ID</span>
+                    <span
+                      id="confirmRef"
+                      class="font-mono font-semibold text-ink"
+                      >WM-1042</span
+                    >
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-ink-muted">Project type</span>
+                    <span id="confirmType" class="font-semibold text-cobalt"
+                      >New Website ($895)</span
+                    >
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-ink-muted">Timeline</span>
+                    <span id="confirmTimeline" class="font-semibold text-ink"
+                      >ASAP</span
+                    >
+                  </div>
+                </div>
+
+                <div
+                  class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3"
+                >
+                  <button
+                    type="button"
+                    onclick="switchView('landing')"
+                    class="w-full sm:w-auto rounded-full bg-midnight hover:bg-cobalt text-white font-semibold text-sm px-6 py-3 transition-colors"
+                  >
+                    Back to homepage
+                  </button>
+                  <button
+                    type="button"
+                    onclick="resetQuoteForm()"
+                    class="w-full sm:w-auto rounded-full border border-slate-300 hover:border-ink text-ink font-semibold text-sm px-6 py-3 transition-colors"
+                  >
+                    Submit another request
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-navy text-slate-300 border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div
+          class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-white/10"
+        >
+          <!-- Brand -->
+          <div>
+            <button
+              type="button"
+              onclick="switchView('landing')"
+              class="flex items-center gap-2.5 text-left"
+            >
+              <span
+                class="w-7 h-7 rounded-md bg-cobalt flex items-center justify-center"
+              >
+                <svg
+                  class="w-4 h-4 text-white"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                  <rect x="3" y="14" width="18" height="7" rx="1.5"></rect>
+                </svg>
+              </span>
+              <span class="font-display font-extrabold text-lg text-white"
+                >wellmade<span class="text-cyanAccent">.</span></span
+              >
+            </button>
+            <p class="text-sm text-slate-400 mt-2">
+              Fast, honest websites &amp; fixes for local service businesses.
+            </p>
+          </div>
+
+          <!-- Links -->
+          <div class="flex flex-wrap items-center gap-6 text-sm font-medium">
+            <button
+              type="button"
+              onclick="navigateToSection('includes')"
+              class="hover:text-white transition-colors"
+            >
+              Services
+            </button>
+            <button
+              type="button"
+              onclick="navigateToSection('fixes')"
+              class="hover:text-white transition-colors"
+            >
+              Website Fixes
+            </button>
+            <button
+              type="button"
+              onclick="navigateToSection('process')"
+              class="hover:text-white transition-colors"
+            >
+              Process
+            </button>
+            <button
+              type="button"
+              onclick="navigateToSection('pricing')"
+              class="hover:text-white transition-colors"
+            >
+              Pricing
+            </button>
+            <a
+              href="mailto:hello@wellmadewebstudio.com"
+              class="text-cyanAccent hover:text-white transition-colors"
+              >hello@wellmadewebstudio.com</a
+            >
+          </div>
+        </div>
+
+        <div
+          class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400"
+        >
+          <p>&copy; 2026 Wellmade Web Studio. All rights reserved.</p>
+          <p>100% static edge performance. Zero bloated retainers.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JAVASCRIPT: VIEW SWITCHING, TOGGLE, & FORM VALIDATION -->
+    <script>
+      // Elements
+      const landingView = document.getElementById("view-landing");
+      const quoteView = document.getElementById("view-quote");
+      const mobileMenu = document.getElementById("mobileMenu");
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+
+      // Switch between Landing Page and Quote Request Page
+      function switchView(viewName, projectType = null) {
+        if (projectType) {
+          setProjectType(projectType);
+        }
+
+        if (viewName === "quote") {
+          landingView.classList.remove("view-active");
+          landingView.classList.add("view-hidden");
+          quoteView.classList.remove("view-hidden");
+          quoteView.classList.add("view-active");
+        } else {
+          quoteView.classList.remove("view-active");
+          quoteView.classList.add("view-hidden");
+          landingView.classList.remove("view-hidden");
+          landingView.classList.add("view-active");
+        }
+
+        // Close mobile menu if open
+        mobileMenu.classList.add("hidden");
+        mobileMenuBtn.setAttribute("aria-expanded", "false");
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // Navigate to a section inside the Landing Page (switches back if currently on Quote page)
+      function navigateToSection(sectionId) {
+        if (quoteView.classList.contains("view-active")) {
+          switchView("landing");
+          setTimeout(() => {
+            const target = document.getElementById(sectionId);
+            if (target) target.scrollIntoView({ behavior: "smooth" });
+          }, 80);
+        } else {
+          const target = document.getElementById(sectionId);
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+
+      // Toggle Mobile Navigation
+      function toggleMobileMenu() {
+        const isHidden = mobileMenu.classList.toggle("hidden");
+        mobileMenuBtn.setAttribute("aria-expanded", String(!isHidden));
+      }
+
+      // Segmented Toggle: New Website vs Website Fix
+      const budgetOptions = {
+        new: [
+          "Flat $895 (Standard 5–7 page site)",
+          "$895 + Optional Care Plan ($79/mo)",
+          "Custom / Larger scope ($1,200+)",
+          "Not sure yet",
+        ],
+        fix: [
+          "$79–$149 (Mobile layout repair)",
+          "$99–$199 (Header, nav, or form fix)",
+          "$149–$299 (Speed & Core Web Vitals)",
+          "Not sure yet",
+        ],
+      };
+
+      function setProjectType(type) {
+        const newBtn = document.getElementById("toggleNewBtn");
+        const fixBtn = document.getElementById("toggleFixBtn");
+        const typeInput = document.getElementById("projectType");
+        const budgetSelect = document.getElementById("budget");
+        const descLabel = document.getElementById("descriptionLabel");
+        const descInput = document.getElementById("description");
+
+        typeInput.value = type;
+
+        if (type === "new") {
+          newBtn.className =
+            "py-2.5 px-3 rounded-lg text-sm font-semibold transition-all bg-midnight text-white shadow-sm";
+          newBtn.setAttribute("aria-selected", "true");
+          fixBtn.className =
+            "py-2.5 px-3 rounded-lg text-sm font-semibold transition-all text-ink-body hover:text-ink";
+          fixBtn.setAttribute("aria-selected", "false");
+          descLabel.innerHTML =
+            'Project goals &amp; details <span class="text-red-500">*</span>';
+          descInput.placeholder =
+            "Tell us about the services you offer, the towns you serve, or what you'd like to improve...";
+        } else {
+          fixBtn.className =
+            "py-2.5 px-3 rounded-lg text-sm font-semibold transition-all bg-midnight text-white shadow-sm";
+          fixBtn.setAttribute("aria-selected", "true");
+          newBtn.className =
+            "py-2.5 px-3 rounded-lg text-sm font-semibold transition-all text-ink-body hover:text-ink";
+          newBtn.setAttribute("aria-selected", "false");
+          descLabel.innerHTML =
+            'Describe the bug or issue <span class="text-red-500">*</span>';
+          descInput.placeholder =
+            "What is broken, slow, or needs updating on your current site?";
+        }
+
+        // Dynamically update budget dropdown
+        budgetSelect.innerHTML = "";
+        budgetOptions[type].forEach((opt) => {
+          const el = document.createElement("option");
+          el.value = opt;
+          el.textContent = opt;
+          budgetSelect.appendChild(el);
+        });
+      }
+
+      // Initialize default budget dropdown
+      setProjectType("new");
+
+      // Live character counter on description
+      const descriptionEl = document.getElementById("description");
+      const charCountEl = document.getElementById("charCount");
+      descriptionEl.addEventListener("input", () => {
+        charCountEl.textContent = `${descriptionEl.value.length} / 1000`;
+      });
+
+      // Helper: set accessible error state
+      function setFieldError(inputEl, errorEl, hasError) {
+        if (hasError) {
+          inputEl.classList.add(
+            "border-red-500",
+            "focus:border-red-500",
+            "focus:ring-red-200",
+          );
+          inputEl.classList.remove(
+            "border-slate-300",
+            "focus:border-cobalt",
+            "focus:ring-cobalt/20",
+          );
+          inputEl.setAttribute("aria-invalid", "true");
+          errorEl.classList.remove("hidden");
+        } else {
+          inputEl.classList.remove(
+            "border-red-500",
+            "focus:border-red-500",
+            "focus:ring-red-200",
+          );
+          inputEl.classList.add(
+            "border-slate-300",
+            "focus:border-cobalt",
+            "focus:ring-cobalt/20",
+          );
+          inputEl.setAttribute("aria-invalid", "false");
+          errorEl.classList.add("hidden");
+        }
+      }
+
+      // Form Validation & Submit Simulation
+      const quoteForm = document.getElementById("quoteForm");
+      quoteForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const fullName = document.getElementById("fullName");
+        const email = document.getElementById("email");
+        const serviceType = document.getElementById("serviceType");
+        const description = document.getElementById("description");
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        const nameInvalid = fullName.value.trim().length < 2;
+        const emailInvalid = !emailRegex.test(email.value.trim());
+        const serviceInvalid = serviceType.value === "";
+        const descInvalid = description.value.trim().length < 10;
+
+        setFieldError(
+          fullName,
+          document.getElementById("fullNameError"),
+          nameInvalid,
+        );
+        setFieldError(
+          email,
+          document.getElementById("emailError"),
+          emailInvalid,
+        );
+        setFieldError(
+          serviceType,
+          document.getElementById("serviceTypeError"),
+          serviceInvalid,
+        );
+        setFieldError(
+          description,
+          document.getElementById("descriptionError"),
+          descInvalid,
+        );
+
+        if (nameInvalid || emailInvalid || serviceInvalid || descInvalid) {
+          return;
+        }
+
+        // Simulate loading state
+        const submitBtn = document.getElementById("submitBtn");
+        const submitBtnText = document.getElementById("submitBtnText");
+        const submitSpinner = document.getElementById("submitSpinner");
+
+        submitBtn.disabled = true;
+        submitBtnText.textContent = "Sending request...";
+        submitSpinner.classList.remove("hidden");
+
+        setTimeout(() => {
+          // Populate confirmation summary
+          const selectedType = document.getElementById("projectType").value;
+          const selectedTimeline = document.querySelector(
+            'input[name="timeline"]:checked',
+          ).value;
+          const refNum = Math.floor(1000 + Math.random() * 9000);
+
+          document.getElementById("confirmName").textContent =
+            fullName.value.trim();
+          document.getElementById("confirmEmail").textContent =
+            email.value.trim();
+          document.getElementById("confirmRef").textContent = `WM-${refNum}`;
+          document.getElementById("confirmType").textContent =
+            selectedType === "new"
+              ? "New Website ($895)"
+              : "Website Fix (From $79)";
+          document.getElementById("confirmTimeline").textContent =
+            selectedTimeline;
+
+          // Swap to Success State
+          document.getElementById("quoteFormContainer").classList.add("hidden");
+          document
+            .getElementById("quoteSuccessState")
+            .classList.remove("hidden");
+
+          // Reset button state
+          submitBtn.disabled = false;
+          submitBtnText.textContent = "Send request";
+          submitSpinner.classList.add("hidden");
+        }, 900);
+      });
+
+      // Clear errors as user types
+      ["fullName", "email", "serviceType", "description"].forEach((id) => {
+        const el = document.getElementById(id);
+        const err = document.getElementById(`${id}Error`);
+        el.addEventListener("input", () => setFieldError(el, err, false));
+        el.addEventListener("change", () => setFieldError(el, err, false));
+      });
+
+      // Reset Quote Form
+      function resetQuoteForm() {
+        quoteForm.reset();
+        charCountEl.textContent = "0 / 1000";
+        setProjectType("new");
+        document.getElementById("quoteSuccessState").classList.add("hidden");
+        document
+          .getElementById("quoteFormContainer")
+          .classList.remove("hidden");
+      }
+    </script>
+  </body>
+</html>
