@@ -231,20 +231,14 @@
       >
         <button
           type="button"
-          onclick="
-            navigateToSection('includes');
-            toggleMobileMenu();
-          "
+          onclick="navigateToSection('includes')"
           class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-ink-body hover:bg-ice hover:text-ink"
         >
           Services
         </button>
         <button
           type="button"
-          onclick="
-            navigateToSection('fixes');
-            toggleMobileMenu();
-          "
+          onclick="navigateToSection('fixes')"
           class="flex items-center justify-between w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-ink-body hover:bg-ice hover:text-ink"
         >
           <span>Website Fixes</span>
@@ -255,20 +249,14 @@
         </button>
         <button
           type="button"
-          onclick="
-            navigateToSection('process');
-            toggleMobileMenu();
-          "
+          onclick="navigateToSection('process')"
           class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-ink-body hover:bg-ice hover:text-ink"
         >
           Process
         </button>
         <button
           type="button"
-          onclick="
-            navigateToSection('pricing');
-            toggleMobileMenu();
-          "
+          onclick="navigateToSection('pricing')"
           class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-ink-body hover:bg-ice hover:text-ink"
         >
           Pricing
@@ -1998,14 +1986,14 @@
         }
 
         // Close mobile menu if open
-        mobileMenu.classList.add("hidden");
-        mobileMenuBtn.setAttribute("aria-expanded", "false");
+        closeMobileMenu();
 
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
       // Navigate to a section inside the Landing Page (switches back if currently on Quote page)
       function navigateToSection(sectionId) {
+        closeMobileMenu();
         if (quoteView.classList.contains("view-active")) {
           switchView("landing");
           setTimeout(() => {
@@ -2016,6 +2004,11 @@
           const target = document.getElementById(sectionId);
           if (target) target.scrollIntoView({ behavior: "smooth" });
         }
+      }
+
+      function closeMobileMenu() {
+        mobileMenu.classList.add("hidden");
+        mobileMenuBtn.setAttribute("aria-expanded", "false");
       }
 
       // Toggle Mobile Navigation
